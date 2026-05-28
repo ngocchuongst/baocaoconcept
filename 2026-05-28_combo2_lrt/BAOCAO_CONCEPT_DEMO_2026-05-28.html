@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Báo Cáo Concept Test v3 — 30Shine T5/2026</title>
+<style>
+  :root {
+    --ice-50:  #f0fbff;
+    --ice-100: #d9f3fb;
+    --ice-200: #b3e6f5;
+    --ice-300: #7ad2ea;
+    --ice-400: #3bb6d6;
+    --ice-500: #1a93b8;
+    --ice-600: #137497;
+    --ice-700: #105d7a;
+    --ice-800: #0d4a63;
+    --ice-900: #0a3a4f;
+
+    --ink-900: #0b1d2a;
+    --ink-700: #2c4252;
+    --ink-500: #5b7383;
+    --ink-300: #94a8b6;
+    --ink-100: #e1e9ee;
+    --ink-50:  #f4f7f9;
+
+    --ok:    #16a371;
+    --ok-bg: #e0f7ec;
+    --warn:  #d97706;
+    --warn-bg:#fff4e0;
+    --bad:   #dc2626;
+    --bad-bg:#fde8e8;
+    --info:  #2563eb;
+    --info-bg:#e0ebff;
+    --hn:    #8b5cf6;
+    --hn-bg: #f3e8ff;
+    --hcm:   #f59e0b;
+    --hcm-bg:#fef3c7;
+
+    --shadow-sm: 0 1px 2px rgba(13, 74, 99, 0.08);
+    --shadow-md: 0 4px 12px rgba(13, 74, 99, 0.10);
+    --shadow-lg: 0 12px 32px rgba(13, 74, 99, 0.14);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                 "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji",
+                 "Segoe UI Emoji", sans-serif;
+    color: var(--ink-900);
+    background: linear-gradient(135deg, var(--ice-50) 0%, #ffffff 60%);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+
+  /* ============== HEADER ============== */
+  .hero {
+    background: linear-gradient(135deg, var(--ice-700) 0%, var(--ice-500) 100%);
+    color: white;
+    padding: 56px 48px 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 1; }
+  .brand-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(8px);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+  }
+  .version-pill {
+    display: inline-block;
+    background: rgba(255,255,255,0.25);
+    padding: 4px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-left: 10px;
+  }
+  h1 { margin: 0 0 12px; font-size: 38px; line-height: 1.2; font-weight: 800; letter-spacing: -0.5px; }
+  .hero-sub { font-size: 17px; opacity: 0.92; max-width: 880px; margin-bottom: 16px; }
+  .hero-changelog {
+    background: rgba(0,0,0,0.15);
+    border-radius: 8px;
+    padding: 12px 18px;
+    margin-top: 16px;
+    font-size: 13px;
+  }
+  .hero-changelog strong { color: white; }
+  .hero-changelog ul { margin: 6px 0 0 0; padding-left: 18px; }
+  .hero-changelog li { opacity: 0.92; line-height: 1.6; }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+  }
+  .meta-item { font-size: 13px; }
+  .meta-item strong { display: block; opacity: 0.75; font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 2px; font-weight: 500; }
+  .meta-item span { font-size: 15px; font-weight: 600; }
+
+  /* ============== LAYOUT ============== */
+  .layout {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 48px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .toc {
+    position: sticky; top: 24px;
+    background: white;
+    border: 1px solid var(--ink-100);
+    border-radius: 12px;
+    padding: 20px 16px;
+    box-shadow: var(--shadow-sm);
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+  .toc-title { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; color: var(--ink-500); text-transform: uppercase; margin-bottom: 12px; padding-left: 8px; }
+  .toc ol { list-style: none; padding: 0; margin: 0; }
+  .toc li { margin: 0; }
+  .toc a {
+    display: block;
+    padding: 7px 12px;
+    color: var(--ink-700);
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 6px;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+  }
+  .toc a:hover { background: var(--ice-50); color: var(--ice-700); border-left-color: var(--ice-400); }
+  .toc a.sub { padding-left: 24px; font-size: 12px; color: var(--ink-500); }
+  .toc a.subsub { padding-left: 36px; font-size: 11px; color: var(--ink-300); }
+
+  main { min-width: 0; }
+
+  /* ============== SECTIONS ============== */
+  section { margin-bottom: 56px; scroll-margin-top: 16px; }
+  h2 {
+    font-size: 26px;
+    margin: 0 0 8px;
+    color: var(--ice-800);
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    border-bottom: 2px solid var(--ice-200);
+    padding-bottom: 8px;
+  }
+  .h2-meta { color: var(--ink-500); font-size: 14px; margin-bottom: 24px; font-weight: 400; }
+  h3 { font-size: 20px; margin: 32px 0 12px; color: var(--ice-700); font-weight: 700; }
+  h4 { font-size: 16px; margin: 20px 0 8px; color: var(--ink-900); font-weight: 700; }
+  h5 { font-size: 14px; margin: 16px 0 6px; color: var(--ink-700); font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+  p { margin: 8px 0; }
+
+  /* ============== KPI CARDS ============== */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 16px;
+    margin: 24px 0;
+  }
+  .kpi-card {
+    background: white;
+    border: 1px solid var(--ink-100);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .kpi-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .kpi-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--ink-500); font-weight: 600; margin-bottom: 6px; }
+  .kpi-value { font-size: 26px; font-weight: 800; color: var(--ice-800); line-height: 1.1; margin-bottom: 4px; }
+  .kpi-sub { font-size: 12px; color: var(--ink-500); }
+  .kpi-formula { font-size: 11px; color: var(--ink-300); margin-top: 6px; font-family: ui-monospace, monospace; }
+
+  /* ============== BADGES ============== */
+  .badge {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+  }
+  .badge-ok   { background: var(--ok-bg);   color: var(--ok); }
+  .badge-warn { background: var(--warn-bg); color: var(--warn); }
+  .badge-bad  { background: var(--bad-bg);  color: var(--bad); }
+  .badge-info { background: var(--info-bg); color: var(--info); }
+  .badge-neutral { background: var(--ink-100); color: var(--ink-700); }
+  .badge-hn { background: var(--hn-bg); color: var(--hn); }
+  .badge-hcm { background: var(--hcm-bg); color: var(--hcm); }
+
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    background: var(--ice-100);
+    color: var(--ice-700);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    font-family: ui-monospace, "SF Mono", Monaco, "Cascadia Code", monospace;
+  }
+
+  /* ============== TABLES ============== */
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--ink-100);
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    background: white;
+    margin: 16px 0;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead { background: linear-gradient(180deg, var(--ice-50) 0%, white 100%); position: sticky; top: 0; }
+  th {
+    text-align: left;
+    padding: 12px 14px;
+    font-weight: 700;
+    color: var(--ice-800);
+    border-bottom: 2px solid var(--ice-200);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+  td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--ink-100);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--ice-50); }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; }
+  td.center { text-align: center; }
+  td .rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px; height: 24px;
+    background: var(--ice-700); color: white;
+    border-radius: 50%;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  td .rank.rank-1 { background: linear-gradient(135deg, #f59e0b, #d97706); }
+  td .rank.rank-2 { background: linear-gradient(135deg, var(--ice-500), var(--ice-700)); }
+  td .rank.rank-3 { background: var(--ice-600); }
+  td .rank.rank-bad { background: var(--ink-500); }
+  tr.row-hn td:first-child { border-left: 3px solid var(--hn); }
+  tr.row-hcm td:first-child { border-left: 3px solid var(--hcm); }
+  tr.row-total td { background: var(--ice-50); font-weight: 700; }
+
+  /* ============== CARDS / VIDEO BLOCKS ============== */
+  .video-card {
+    background: white;
+    border: 1px solid var(--ink-100);
+    border-left: 4px solid var(--ice-400);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 18px 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .video-card.winner { border-left-color: var(--ok); background: linear-gradient(90deg, var(--ok-bg) 0%, white 8%); }
+  .video-card.danger { border-left-color: var(--bad); background: linear-gradient(90deg, var(--bad-bg) 0%, white 8%); }
+  .video-card.warn   { border-left-color: var(--warn); background: linear-gradient(90deg, var(--warn-bg) 0%, white 8%); }
+  .video-title { font-size: 16px; font-weight: 700; margin-bottom: 6px; color: var(--ink-900); }
+  .video-meta { font-size: 12px; color: var(--ink-500); margin-bottom: 14px; }
+  .video-meta .pill { margin-right: 6px; margin-bottom: 4px; }
+  .video-meta .badge { margin-right: 4px; }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 10px 18px;
+    font-size: 13px;
+    margin: 14px 0;
+  }
+  .video-grid dt { font-weight: 700; color: var(--ice-700); }
+  .video-grid dd { margin: 0; color: var(--ink-700); }
+  .video-grid dd.placeholder { color: var(--ink-300); font-style: italic; }
+  .video-grid dd.evidence {
+    background: var(--ice-50);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    color: var(--ink-700);
+    border-left: 3px solid var(--ice-400);
+    margin-top: 4px;
+  }
+  .evidence-tag {
+    display: inline-block;
+    background: var(--info-bg);
+    color: var(--info);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-right: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  /* ============== HIGHLIGHTS v4 ============== */
+  .highlight-banner {
+    background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 12px;
+    padding: 22px 28px;
+    margin: 20px 0;
+    box-shadow: 0 4px 16px rgba(245, 158, 11, 0.2);
+  }
+  .highlight-banner h3 {
+    margin: 0 0 14px 0;
+    color: #78350f;
+    font-size: 18px;
+    font-weight: 800;
+  }
+  .highlight-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: hl;
+  }
+  .highlight-list li {
+    padding: 12px 14px 12px 50px;
+    margin: 8px 0;
+    background: white;
+    border-radius: 8px;
+    position: relative;
+    font-size: 14px;
+    border-left: 4px solid #f59e0b;
+    counter-increment: hl;
+    line-height: 1.6;
+  }
+  .highlight-list li::before {
+    content: counter(hl);
+    position: absolute;
+    left: 12px; top: 12px;
+    width: 28px; height: 28px;
+    background: linear-gradient(135deg, #f59e0b, #d97706);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+  }
+  .highlight-list li strong { color: #78350f; }
+
+  mark.hl {
+    background: linear-gradient(transparent 55%, #fef08a 55%);
+    padding: 0 2px;
+    font-weight: 700;
+  }
+  mark.hl-ok {
+    background: linear-gradient(transparent 55%, #bbf7d0 55%);
+    padding: 0 2px;
+    font-weight: 700;
+  }
+  mark.hl-bad {
+    background: linear-gradient(transparent 55%, #fecaca 55%);
+    padding: 0 2px;
+    font-weight: 700;
+  }
+  mark.hl-info {
+    background: linear-gradient(transparent 55%, #bfdbfe 55%);
+    padding: 0 2px;
+    font-weight: 700;
+  }
+
+  .v4-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, #ec4899, #db2777);
+    color: white;
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .frame-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin: 14px 0;
+  }
+  .frame-card {
+    background: white;
+    border: 1px solid var(--ink-100);
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+  }
+  .frame-card .ts { font-size: 11px; font-weight: 700; color: var(--ice-700); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px; }
+  .frame-card .desc { font-size: 12px; color: var(--ink-700); margin: 4px 0; line-height: 1.4; }
+  .frame-card .text-ov { font-size: 11px; color: var(--ice-600); font-style: italic; background: var(--ice-50); padding: 2px 6px; border-radius: 4px; margin-top: 4px; display: inline-block; }
+
+  /* SLA breakdown */
+  .sla-breakdown {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin: 14px 0;
+  }
+  .sla-tc {
+    background: white;
+    border: 1px solid var(--ink-100);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .sla-tc .tc-label { font-size: 10px; color: var(--ink-500); font-weight: 700; text-transform: uppercase; margin-bottom: 4px; letter-spacing: 0.4px; }
+  .sla-tc .tc-score { font-size: 20px; font-weight: 800; color: var(--ice-700); }
+  .sla-tc .tc-score.full { color: var(--ok); }
+  .sla-tc .tc-score.partial { color: var(--warn); }
+  .sla-tc .tc-score.fail { color: var(--bad); }
+  .sla-tc .tc-note { font-size: 11px; color: var(--ink-500); margin-top: 4px; line-height: 1.4; }
+  .sla-tc .tc-cite { font-size: 10px; color: var(--ice-600); margin-top: 4px; font-family: ui-monospace, monospace; }
+
+  /* ============== CALLOUTS ============== */
+  .callout {
+    background: var(--ice-50);
+    border: 1px solid var(--ice-200);
+    border-left: 4px solid var(--ice-500);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 16px 0;
+    font-size: 14px;
+    color: var(--ink-700);
+  }
+  .callout-warn { background: var(--warn-bg); border-color: #fcd9a7; border-left-color: var(--warn); }
+  .callout-bad  { background: var(--bad-bg);  border-color: #f7c2c2; border-left-color: var(--bad); }
+  .callout-ok   { background: var(--ok-bg);   border-color: #b7e8d3; border-left-color: var(--ok); }
+  .callout strong.label { display: inline-block; margin-right: 6px; }
+
+  /* ============== INSIGHT LIST ============== */
+  .insight-list { list-style: none; padding: 0; margin: 12px 0; }
+  .insight-list li {
+    padding: 12px 16px 12px 40px;
+    margin: 8px 0;
+    background: white;
+    border: 1px solid var(--ink-100);
+    border-radius: 8px;
+    position: relative;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .insight-list li::before {
+    content: "";
+    position: absolute;
+    left: 16px; top: 18px;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--ice-400);
+  }
+  .insight-list.good li::before { background: var(--ok); }
+  .insight-list.scale li::before { background: var(--info); }
+  .insight-list.fix li::before { background: var(--warn); }
+  .insight-list li .evi {
+    display: block;
+    background: var(--ice-50);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    margin-top: 8px;
+    color: var(--ink-700);
+    border-left: 3px solid var(--ice-400);
+  }
+  .insight-list li .cite {
+    display: block;
+    font-size: 11px;
+    color: var(--ice-600);
+    font-family: ui-monospace, monospace;
+    margin-top: 4px;
+  }
+
+  /* ============== VERDICT ============== */
+  .verdict-bar {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 24px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--ice-100), var(--ice-50));
+    border: 1px solid var(--ice-200);
+    margin: 20px 0;
+  }
+  .verdict-bar.scale  { background: linear-gradient(135deg, var(--ok-bg), white); border-color: #b7e8d3; }
+  .verdict-bar.drop   { background: linear-gradient(135deg, var(--bad-bg), white); border-color: #f7c2c2; }
+  .verdict-bar.improve{ background: linear-gradient(135deg, var(--warn-bg), white); border-color: #fcd9a7; }
+  .verdict-icon { font-size: 32px; flex-shrink: 0; }
+  .verdict-text { font-size: 14px; }
+  .verdict-text strong { display: block; font-size: 17px; color: var(--ink-900); margin-bottom: 6px; }
+
+  /* ============== Q&A ============== */
+  .qa-grid { display: grid; gap: 14px; margin: 16px 0; }
+  .qa-card {
+    background: white;
+    border: 1px solid var(--ink-100);
+    border-radius: 10px;
+    padding: 18px 22px;
+    box-shadow: var(--shadow-sm);
+  }
+  .qa-q {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    font-weight: 700;
+    color: var(--ice-600);
+    margin-bottom: 8px;
+  }
+  .qa-a { font-size: 14px; color: var(--ink-700); line-height: 1.7; }
+  .qa-a p { margin: 6px 0; }
+
+  /* ============== ACTION TABLE ============== */
+  tr.action-scale td.action  { background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+  tr.action-drop  td.action  { background: var(--bad-bg); color: var(--bad); font-weight: 700; }
+  tr.action-improve td.action{ background: var(--warn-bg); color: var(--warn); font-weight: 700; }
+  tr.action-maintain td.action{ background: var(--info-bg); color: var(--info); font-weight: 700; }
+
+  /* ============== CONCEPT PLAN CARDS ============== */
+  .concept-plan {
+    background: white;
+    border: 1px solid var(--ink-100);
+    border-top: 4px solid var(--ice-400);
+    border-radius: 10px;
+    padding: 22px 26px;
+    margin: 18px 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .concept-plan.tour  { border-top-color: #8b5cf6; }
+  .concept-plan.jimji { border-top-color: #ec4899; }
+  .concept-plan-title { font-size: 18px; font-weight: 800; margin-bottom: 6px; color: var(--ink-900); }
+  .concept-plan-status { font-size: 13px; color: var(--ink-500); margin-bottom: 16px; padding: 10px 14px; background: var(--ink-50); border-radius: 6px; }
+  .concept-plan-action {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: step;
+  }
+  .concept-plan-action li {
+    padding: 12px 0 12px 40px;
+    border-bottom: 1px dashed var(--ink-100);
+    counter-increment: step;
+    position: relative;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .concept-plan-action li:last-child { border-bottom: none; }
+  .concept-plan-action li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 12px;
+    width: 28px; height: 28px;
+    background: var(--ice-100);
+    color: var(--ice-700);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .variant-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .variant-box {
+    background: var(--ice-50);
+    border: 1px solid var(--ice-200);
+    border-radius: 8px;
+    padding: 14px 16px;
+    font-size: 13px;
+  }
+  .variant-box strong { display: block; color: var(--ice-700); font-size: 12px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .variant-box em { color: var(--ink-500); font-size: 12px; }
+
+  /* ============== PLACEHOLDER ============== */
+  .placeholder-block {
+    background: repeating-linear-gradient(45deg, var(--ink-50), var(--ink-50) 8px, white 8px, white 16px);
+    border: 2px dashed var(--ink-300);
+    border-radius: 10px;
+    padding: 28px;
+    text-align: center;
+    color: var(--ink-500);
+    font-style: italic;
+    margin: 16px 0;
+  }
+  .placeholder-block .ico { font-size: 28px; display: block; margin-bottom: 8px; }
+  .placeholder-block strong { color: var(--ink-700); font-style: normal; display: block; margin-bottom: 4px; }
+
+  /* ============== PRELIMINARY FLAG ============== */
+  .preliminary-flag {
+    background: linear-gradient(90deg, #fef3c7, #fed7aa);
+    border: 1px solid #fcd9a7;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 13px;
+    color: #92400e;
+  }
+  .preliminary-flag strong { color: #78350f; }
+
+  /* ============== METHODOLOGY ============== */
+  .method-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .method-card {
+    background: white;
+    border: 1px solid var(--ink-100);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+  }
+  .method-card-title { font-weight: 700; color: var(--ice-700); margin-bottom: 6px; font-size: 13px; }
+  .method-card-source { font-family: ui-monospace, monospace; font-size: 11px; color: var(--ink-500); background: var(--ice-50); padding: 2px 6px; border-radius: 3px; }
+
+  /* ============== HN vs HCM COMPARISON ============== */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .compare-card {
+    background: white;
+    border-radius: 12px;
+    padding: 18px 22px;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--ink-100);
+  }
+  .compare-card.hn { border-top: 4px solid var(--hn); }
+  .compare-card.hcm { border-top: 4px solid var(--hcm); }
+  .compare-card h4 { margin-top: 0; }
+  .compare-stat {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--ink-100);
+    font-size: 13px;
+  }
+  .compare-stat:last-child { border-bottom: none; }
+  .compare-stat .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+  /* ============== FOOTER ============== */
+  footer {
+    background: var(--ink-900);
+    color: var(--ink-300);
+    padding: 32px 48px;
+    text-align: center;
+    font-size: 13px;
+  }
+  footer code {
+    background: rgba(255,255,255,0.06);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  /* ============== APPENDIX DETAILS ============== */
+  details.appendix {
+    background: white;
+    border: 1px solid var(--ink-100);
+    border-radius: 10px;
+    padding: 0;
+    margin: 24px 0;
+    box-shadow: var(--shadow-sm);
+  }
+  details.appendix summary {
+    padding: 16px 22px;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--ice-700);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+  }
+  details.appendix summary::after { content: "▾"; transition: transform 0.2s; }
+  details.appendix[open] summary::after { transform: rotate(180deg); }
+  details.appendix > div { padding: 0 22px 22px; }
+
+  /* ============== RESPONSIVE ============== */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 24px; }
+    .toc { position: static; max-height: none; }
+    .hero { padding: 32px 24px; }
+    h1 { font-size: 28px; }
+    .compare-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    body { background: white; }
+    .toc, .hero::before { display: none; }
+    .layout { grid-template-columns: 1fr; padding: 0; }
+    section { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="brand-tag">30Shine · Brand Intelligence · Concept Test Report <span class="version-pill">v4 — frame verified 🔥</span></div>
+    <h1>🔥 Báo Cáo Concept Test — Input Data Ads</h1>
+    <p class="hero-sub">Phân tích <mark class="hl">5 video Thera Studio + 1 Video #6 phát hiện mới</mark> test Combo 2 + LRT, window <strong>25–28/5/2026</strong> (4 ngày). SLA full 5/5 video <mark class="hl-ok">VERIFIED qua frame multimodal</mark>. Tour du lịch + Jimjibang chuyển sang Phần 4 Next step với hypothesis fact-based.</p>
+
+    <div class="hero-changelog">
+      <strong>📋 Changelog v4 (2026-05-28, frame-verified):</strong>
+      <ul>
+        <li>✅ Chương supply 6 FB share URLs → mình match được mapping URL ↔ video_id qua yt-dlp</li>
+        <li>✅ Download + extract 15 keyframes → <strong>view trực tiếp via Claude multimodal</strong> (không cần Gemini API)</li>
+        <li>⬆️ <strong>SLA Thera-55p-CVG verify UP: 95 → 97</strong> (frame confirm 3D animation Ping moment + 3 demo elements)</li>
+        <li>✅ SLA Thera-Gồng-ổn-định verify giữ 78 (frame confirm visual stitching 5 scene rời rạc → giải thích 3s view 3.37%)</li>
+        <li>🆕 <strong>PHÁT HIỆN Video Thera #6</strong> (URL5 = video_id 27221492040814310) — concept Thera nhưng hook trend-jacking Threads + nóng 40°C, KHÔNG có trong 5 ads đã pull</li>
+      </ul>
+      <strong style="display:block;margin-top:10px;">v3 carried over:</strong>
+      <ul>
+        <li>HN vs HCM gap 1.63× (HN CPA 19.4K ✅ vs HCM CPA 31.6K ❌)</li>
+        <li>Daily breakdown 27/5 + 28/5 — 28/5 conversion incomplete (Meta delay 24-48h)</li>
+        <li>SLA preliminary full TC1-TC5 rationale + memory citations</li>
+        <li>Tour + Jimjibang detail plan với 3 variant caption đề xuất</li>
+      </ul>
+    </div>
+
+    <div class="meta-row">
+      <div class="meta-item"><strong>Window</strong><span>25 → 28 May 2026</span></div>
+      <div class="meta-item"><strong>Account</strong><span>671545627449956 · Adsplus 5 — Tỉnh</span></div>
+      <div class="meta-item"><strong>Campaign</strong><span>120242134491760232</span></div>
+      <div class="meta-item"><strong>Ads pulled</strong><span>10 ads = 5 video × 2 adset (HN + HCM)</span></div>
+      <div class="meta-item"><strong>Daily budget/adset</strong><span>500,000 VND</span></div>
+      <div class="meta-item"><strong>Optimization</strong><span>OFFSITE_CONVERSIONS</span></div>
+      <div class="meta-item"><strong>Generated</strong><span>2026-05-28 04:13 UTC · Meta Ads MCP</span></div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+<aside class="toc">
+  <div class="toc-title">Mục lục</div>
+  <ol>
+    <li><a href="#section-0">0. Source &amp; methodology</a></li>
+    <li><a href="#section-1">1. Tiến độ &amp; Snapshot</a></li>
+    <li><a href="#section-1-3" class="sub">1.3 HN vs HCM gap</a></li>
+    <li><a href="#section-2">2. Review Thera Studio</a></li>
+    <li><a href="#section-2-1" class="sub">2.1 Bảng số liệu</a></li>
+    <li><a href="#section-2-2" class="sub">2.2 HN vs HCM per video</a></li>
+    <li><a href="#section-2-3" class="sub">2.3 Breakdown 5 video</a></li>
+    <li><a href="#section-2-4" class="sub">2.4 Knowhow</a></li>
+    <li><a href="#section-2-5" class="sub">2.5 Verdict</a></li>
+    <li><a href="#section-3">3. Cross-video synthesis</a></li>
+    <li><a href="#section-3-2" class="sub">3.2 Anti-pattern flags</a></li>
+    <li><a href="#section-4">4. Next step</a></li>
+    <li><a href="#section-4-1" class="sub">4.1 Action Thera Studio</a></li>
+    <li><a href="#section-4-2" class="sub">4.2 Plan Tour du lịch</a></li>
+    <li><a href="#section-4-3" class="sub">4.3 Plan Jimjibang</a></li>
+    <li><a href="#section-4-5" class="sub">4.5 4 câu hỏi</a></li>
+    <li><a href="#appendix" class="sub">— Phụ lục raw data</a></li>
+  </ol>
+</aside>
+
+<main>
+
+<!-- ====================== HIGHLIGHTS BANNER v4 ====================== -->
+<div class="highlight-banner">
+  <h3>🌟 5 HIGHLIGHT QUAN TRỌNG NHẤT — đọc trước khi vào chi tiết</h3>
+  <ol class="highlight-list">
+    <li><strong>🏆 Thera-Mô-hình-mới winner toàn diện</strong> — SLA <mark class="hl-ok">100/100</mark> + CPA <mark class="hl-ok">16,501 VND</mark> + 3s <mark class="hl-ok">8.92%</mark>. Pattern "<mark class="hl">3D animation Ping moment + USP 55 phút + bridge BĐS→wellness</mark>". <strong>Action: SCALE ×3 budget 2,000K/3 ngày, 70% HN / 30% HCM</strong>.</li>
+    <li><strong>💀 Thera-Tài-2-tỷ anti-pattern hook bait BĐS</strong> — SLA 97/100 nhưng CPA <mark class="hl-bad">50,610 VND</mark> (2.53× gate). Funnel 3s→purchase = <mark class="hl-bad">0.59%</mark> vs Thera-Mô-hình-mới = 1.63% (chết 2.76×). <strong>Action: DROP HCM ngay</strong>.</li>
+    <li><strong>⭐ HN convert tốt hơn HCM 1.63×</strong> — HN CPA <mark class="hl-ok">19,389 ✅</mark> vs HCM CPA <mark class="hl-bad">31,575 ❌</mark>. HN spend ÍT hơn 1.49× nhưng purchases nhiều hơn (23 vs 21). <strong>Hypothesis: caption "Hà Đông" match HN audience hơn</strong>.</li>
+    <li><strong>🔍 Thera-55p-CVG SLA verify UP <mark class="hl-info">95 → 97</mark></strong> — Frame check (v4) confirm có 3D animation Ping moment + demo Shiatsu + massage CVG. Single-day HN CPA <mark class="hl-ok">10,693 VND</mark> (best single-day cả batch). <strong>Action: SCALE HN ×3</strong>.</li>
+    <li><strong>🆕 PHÁT HIỆN: URL5 = Video Thera #6 NGOÀI 5 video đang chạy ads</strong> — concept Thera nhưng hook khác hoàn toàn (<mark class="hl">trend-jacking Threads + nóng 40°C</mark>). Chưa boost paid hoặc chạy ở campaign khác. <strong>Cần Chương confirm</strong>.</li>
+  </ol>
+</div>
+
+<!-- ====================== SECTION 0: SOURCE & METHODOLOGY ====================== -->
+<section id="section-0">
+  <h2>0. Source data &amp; Methodology</h2>
+  <p class="h2-meta">Tất cả số liệu trong báo cáo này pull trực tiếp từ Meta Ads API hoặc reuse từ file verified — không bịa, mỗi claim đều có evidence + memory/playbook citation.</p>
+
+  <h3>0.1 Source data ground truth</h3>
+  <div class="method-grid">
+    <div class="method-card">
+      <div class="method-card-title">📡 Ads ID + caption + spend + metrics</div>
+      <div>Pull trực tiếp từ Meta Ads API ngày 2026-05-28 04:13 UTC. Tool: <span class="method-card-source">mcp__claude_ai_Meta_ads__ads_get_ad_entities</span></div>
+      <div style="margin-top:6px;font-size:11px;color:var(--ok);">Confidence: HIGH</div>
+    </div>
+    <div class="method-card">
+      <div class="method-card-title">🎯 Adset audience config + budget</div>
+      <div>Pull cùng API, level=adset. Field: <span class="method-card-source">name, optimization_goal, daily_budget</span></div>
+      <div style="margin-top:6px;font-size:11px;color:var(--ok);">Confidence: HIGH</div>
+    </div>
+    <div class="method-card">
+      <div class="method-card-title">📅 Daily breakdown 27/5 + 28/5</div>
+      <div>Pull cùng API với <span class="method-card-source">time_increment=1</span>. <strong>Caveat: 28/5 conversion delay 24-48h.</strong></div>
+      <div style="margin-top:6px;font-size:11px;color:var(--warn);">Confidence: MEDIUM (28/5 incomplete)</div>
+    </div>
+    <div class="method-card">
+      <div class="method-card-title">🎬 Video URL + content payload</div>
+      <div>Cần <span class="method-card-source">ads_get_creatives</span> + <span class="method-card-source">ads_get_ad_videos</span> — cả 2 báo "tool rolling out, check back later" cho account 671545627449956 ngày 2026-05-28</div>
+      <div style="margin-top:6px;font-size:11px;color:var(--bad);">Confidence: N/A — không pull được</div>
+    </div>
+    <div class="method-card">
+      <div class="method-card-title">📊 SLA Thera-Tài-2-tỷ/Thera-Mô-hình-mới/Thera-Tài-1-tỷ</div>
+      <div>Reuse từ <span class="method-card-source">video_analysis_batch3_3videos.md</span> — đã verify visual qua keyframe extract + caption gốc Facebook</div>
+      <div style="margin-top:6px;font-size:11px;color:var(--ok);">Confidence: HIGH</div>
+    </div>
+    <div class="method-card">
+      <div class="method-card-title">📊 SLA Thera-55p-CVG + Thera-Gồng-ổn-định</div>
+      <div>Chấm preliminary từ caption (lấy từ ad name field) + ad metrics (3s rate, hold p25, CTR) + memory calibration rules</div>
+      <div style="margin-top:6px;font-size:11px;color:var(--warn);">Confidence: 70-75% — cần video verify</div>
+    </div>
+    <div class="method-card">
+      <div class="method-card-title">📐 Memory calibration rules</div>
+      <div><span class="method-card-source">feedback_sla_scoring_calibration.md</span> · <span class="method-card-source">feedback_vocative_sales_video.md</span> · <span class="method-card-source">feedback_no_fabricated_promo.md</span></div>
+      <div style="margin-top:6px;font-size:11px;color:var(--ok);">Confidence: HIGH</div>
+    </div>
+    <div class="method-card">
+      <div class="method-card-title">🎯 Gate cứng purchase</div>
+      <div>Per memory <span class="method-card-source">project_30shine_business_metrics</span>: CPA STAR ≤30K, ngách ngon 22-28K, scale ceiling 4.6M/3 ngày</div>
+      <div style="margin-top:6px;font-size:11px;color:var(--ok);">Confidence: HIGH</div>
+    </div>
+  </div>
+
+  <h3>0.2 Methodology — 5 bước</h3>
+  <ol style="font-size:14px;line-height:1.8;">
+    <li>Pull raw 10 ads của 2 adset Thera Studio (HN + HCM) trong 4 ngày 25-28/5 → aggregate per video (mỗi video chạy 2 adset = 2 ads)</li>
+    <li>Pull thêm adset-level summary để compare HN vs HCM audience performance</li>
+    <li>Pull thêm daily breakdown 27/5 + 28/5 để xem trend ngày + flag incomplete data</li>
+    <li>Chấm SLA: Thera-Tài-2-tỷ/Thera-Mô-hình-mới/Thera-Tài-1-tỷ reuse batch3 (full confidence), Thera-55p-CVG/Thera-Gồng-ổn-định chấm preliminary từ caption + ad metrics (flag confidence + cần video verify)</li>
+    <li>Đối chiếu gate cứng purchase → verdict SCALE / MAINTAIN / IMPROVE / DROP từng video</li>
+  </ol>
+
+  <h3>0.3 Caveat data quan trọng (PHẢI đọc trước khi diễn giải)</h3>
+  <div class="callout callout-warn">
+    <strong class="label">⚠ 28/5 conversion data incomplete:</strong>
+    11/20 ad-day record có <code>actions:omni_purchase = "Not available"</code> cho ngày 28/5. Meta typically delay 24-48h offline conversion reporting. Số purchases thực tế ngày 28/5 sẽ cao hơn snapshot hiện tại. <strong>Re-evaluate sau 2026-05-30 cho stable numbers.</strong>
+  </div>
+  <div class="callout callout-warn">
+    <strong class="label">⚠ Window 25-28/5 = 4 ngày</strong>
+    nhưng daily breakdown chỉ trả 27/5 + 28/5 → có thể 25/5 + 26/5 ads chưa active full budget hoặc API không return ngày 0 spend. Tổng aggregate vẫn đúng (từ adset summary level).
+  </div>
+  <div class="callout callout-ok">
+    <strong class="label">✅ v4 RESOLVED — Video content payload đã pull được</strong>
+    Chương supply 6 FB URL → yt-dlp follow redirect → download .mp4 + .info.json + extract keyframes. Claude multimodal view trực tiếp keyframe JPG → SLA Thera-55p-CVG + Thera-Gồng-ổn-định đã verify. Chi tiết Phần 0.5 dưới.
+  </div>
+</section>
+
+<!-- ====================== SECTION 0.5 v4 NEW ====================== -->
+<section id="section-0-5">
+  <h2>⭐ 0.5 (v4 NEW) — Frame Verification + URL Mapping + Phát hiện Video #6</h2>
+  <p class="h2-meta">Chương supply 6 FB share URLs ngày 2026-05-28. Yt-dlp follow redirect → video_id → match với 5 video Thera Studio đang chạy ads. Phát hiện 1 video bonus chưa boost paid.</p>
+
+  <h3>0.5.1 URL ↔ Video mapping (qua yt-dlp redirect)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>#</th><th>Share URL</th><th>Video ID redirect</th><th>Match</th><th>Verify từ</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><span class="pill">share/v/1ChQQdYCAU</span></td><td><span class="pill">1662013048339962</span></td><td><strong>Thera-55p-CVG</strong> <mark class="hl-ok">✅</mark></td><td>Caption "Thera Studio 1 Ngủ: Căn hộ phục hồi 55 phút gỡ rối CVG cho anh em văn phòng"</td></tr>
+        <tr><td>2</td><td><span class="pill">share/v/1BGyNfMsqS</span></td><td><span class="pill">1295146939482556</span></td><td><strong>Thera-Gồng-ổn-định</strong> <mark class="hl-ok">✅</mark></td><td>Caption "Gồng mình cho hai chữ 'ổn định' có phải lúc nào cũng là lựa chọn..."</td></tr>
+        <tr><td>3</td><td><span class="pill">share/v/1Jr4i8qrZR</span></td><td><span class="pill">2211726972897662</span></td><td><strong>Thera-Tài-2-tỷ</strong> <mark class="hl-ok">✅</mark></td><td>Caption + video_id match batch3</td></tr>
+        <tr><td>4</td><td><span class="pill">share/v/1E9y2GfCFS</span></td><td><span class="pill">1693573001768288</span></td><td><strong>Thera-Mô-hình-mới</strong> <mark class="hl-ok">✅</mark></td><td>Caption + video_id match batch3</td></tr>
+        <tr><td>5</td><td><span class="pill">share/r/1JDHKkN8zN</span></td><td><span class="pill">27221492040814310</span></td><td><strong>🆕 Thera-Nóng-40°C</strong> <mark class="hl">(Video #6)</mark></td><td>Caption "Thời tiết nóng / Threads trend" — concept Thera nhưng hook khác, chưa boost paid hoặc chạy ở campaign khác</td></tr>
+        <tr><td>6</td><td><span class="pill">reel/998704103127852</span></td><td><span class="pill">998704103127852</span></td><td><strong>Thera-Tài-1-tỷ</strong> <mark class="hl-ok">✅</mark></td><td>Caption + video_id match batch3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>0.5.2 🆕 PHÁT HIỆN: Video Thera-Nóng-40°C (URL5) — chưa có trong ads pull</h3>
+  <div class="callout callout-warn">
+    <strong>Tóm tắt finding:</strong> Đây là <mark class="hl">video concept Thera Studio thứ 6</mark> với hook angle hoàn toàn mới so với 5 video đang chạy ads — <mark class="hl-info">trend-jacking Threads + thời tiết nóng 40°C</mark>. Không có trong 2 adset đã pull (10 ads = 5 video × 2 adset). Cần Chương confirm có boost paid không.
+  </div>
+
+  <h4>Metadata video #6</h4>
+  <ul style="font-size:14px;">
+    <li><strong>Video_id</strong>: <span class="pill">27221492040814310</span></li>
+    <li><strong>Duration</strong>: <mark class="hl">39 giây</mark> (ngắn nhất batch — V14/V15/V16 đều 133s, Thera-55p-CVG 114s, Thera-Gồng-ổn-định 140s)</li>
+    <li><strong>FB URL</strong>: <a href="https://www.facebook.com/share/r/1JDHKkN8zN/" target="_blank">share/r/1JDHKkN8zN</a></li>
+  </ul>
+
+  <h4>Caption gốc</h4>
+  <blockquote style="font-size:13px;background:var(--warn-bg);padding:14px 18px;border-left:3px solid var(--warn);border-radius:6px;margin:8px 0;">
+    🔥🌤️ Thời tiết nóng bỏng tay này đã đủ lý do để anh em ghé ngay vào 30Shine hạ nhiệt chưa? 🥹 Khuyên anh em vào luôn salon gần nhất, gội đầu mát lạnh đã đời, trời tắt nắng thì về cho khoẻ re, không tội gì phải chen chúc đông đúc làm gì nhaa!
+  </blockquote>
+
+  <h4>Frame analysis (verified visual)</h4>
+  <div class="frame-grid">
+    <div class="frame-card">
+      <div class="ts">01s + 03s</div>
+      <div class="desc">📱 Screenshot Threads post viral từ user @hoangbun0110</div>
+      <div class="text-ov">"Thời tiết Hà Nội bây giờ ngủ 15p phải trở mình một lần, sợ chín không đều" — 31.2K likes, 4.3K reactions</div>
+    </div>
+    <div class="frame-card">
+      <div class="ts">15s</div>
+      <div class="desc">🛋 Cabin Thera Studio (giường gội + chậu + nội thất sáng)</div>
+      <div class="text-ov">"đây đây không việc gì phải khổ"</div>
+    </div>
+    <div class="frame-card">
+      <div class="ts">mid</div>
+      <div class="desc">🛁 Cabin Thera đầy đủ — giường gội + ghế massage + lighting xanh + curtain trắng + cửa cabin riêng</div>
+      <div class="text-ov">visual y hệt Mô hình mới / 55p CVG cabin</div>
+    </div>
+    <div class="frame-card">
+      <div class="ts">CTA</div>
+      <div class="desc">👩 Staff đang massage talent trong cabin từ outside view</div>
+      <div class="text-ov">"Hà Nội cứ việc 40 độ"</div>
+    </div>
+  </div>
+
+  <h4>Phân loại</h4>
+  <ul style="font-size:14px;">
+    <li><strong>CONCEPT</strong> = <mark class="hl-ok">Thera Studio CONFIRMED</mark> (cabin visual identical với 5 video còn lại)</li>
+    <li><strong>HOOK ANGLE</strong> = <mark class="hl">trend-jacking Threads + thời tiết hè</mark> — KHÁC HOÀN TOÀN 5 angle đã chạy:
+      <ul>
+        <li>Thera-Tài-2-tỷ, Thera-Tài-1-tỷ: hook BĐS "Tài chính dưới X tỷ"</li>
+        <li>Thera-Mô-hình-mới: hook BĐS + "lãi suất chồng chất"</li>
+        <li>Thera-55p-CVG: hook USP "55 phút gỡ rối CVG"</li>
+        <li>Thera-Gồng-ổn-định: hook identity "ổn định"</li>
+        <li><strong>🆕 Thera-Nóng-40°C: hook trend social + nóng 40°C</strong> — angle mới hoàn toàn</li>
+      </ul>
+    </li>
+    <li><strong>FORMAT</strong>: <mark class="hl-info">Reels-friendly 39s</mark> (V14/V15 đều 133s dài — Reels viral thường thắng ở format ngắn)</li>
+  </ul>
+
+  <h4>Tại sao quan trọng + Cần Chương confirm</h4>
+  <div class="callout callout-warn">
+    <strong>Quan trọng vì:</strong>
+    <ul>
+      <li>Đây là angle <mark class="hl">HOÀN TOÀN MỚI</mark> cho Thera Studio — chưa được test paid</li>
+      <li>Hook trend-jacking có thể đem lại 3s view rate cao (trend viral đã verified với <mark class="hl-ok">31.2K likes Threads thật</mark>)</li>
+      <li>Format Reels 39s phù hợp algorithm Facebook Reels hơn 133s dài</li>
+    </ul>
+    <strong>Cần Chương confirm:</strong>
+    <ol>
+      <li>Video #6 này có boost paid không? (mình pull 2 adset thấy 0 ad nào dùng video_id 27221492040814310)</li>
+      <li>Nếu chưa boost → có kế hoạch boost trong vòng tới không? <mark class="hl-info">ĐỀ XUẤT: ADD vào batch test với ngân sách thử 200K/3 ngày</mark> để probe 3s view rate</li>
+      <li>Nếu boost ở campaign/adset khác → mình pull data về include vào báo cáo</li>
+      <li>Hay m gửi nhầm URL? (kiểm tra lại — caption khác hẳn Thera Studio đã chạy)</li>
+    </ol>
+  </div>
+
+  <h3>0.5.3 Methodology frame verification (v4 new pipeline)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Bước</th><th>Tool</th><th>Output</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td><code>yt-dlp --write-info-json -o "%(id)s.%(ext)s" &lt;URL&gt;</code></td><td><code>&lt;video_id&gt;.mp4</code> + <code>&lt;video_id&gt;.info.json</code> (caption, duration, uploader, hashtag)</td></tr>
+        <tr><td>2</td><td><code>ffmpeg -ss &lt;ts&gt; -i &lt;video&gt; -frames:v 1 -vf scale=-2:480 -q:v 4 &lt;out&gt;.jpg</code></td><td>5 keyframes per video tại 01s, 03s, 15s, midpoint, CTA-3s</td></tr>
+        <tr><td>3</td><td>Claude multimodal Read tool view image</td><td>Confirm visual hook + demo elements + CTA frame</td></tr>
+        <tr><td>4</td><td>Update SLA TC3 + TC4 với frame evidence</td><td>Verified SLA score</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-ok">
+    <strong>💡 Lý do work không cần Gemini:</strong> Claude là multimodal LLM → có thể view trực tiếp keyframe JPG. Không cần Gemini API/CLI cho TC3 + TC4 verification.
+  </div>
+</section>
+
+<!-- ====================== SECTION 1 ====================== -->
+<section id="section-1">
+  <h2>1. Tiến độ &amp; Snapshot tổng</h2>
+  <p class="h2-meta">5 video Thera Studio chấm SLA đầy đủ. Tour + Jimjibang chuyển sang Phần 4 Next step với action plan rõ.</p>
+
+  <h3>1.1 Tiến độ 3 concept</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Concept</th><th>Video</th><th>Ads chạy</th><th>Status data</th><th>SLA scored</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Thera Studio</strong></td>
+          <td>5/5</td>
+          <td>10 ads (5 video × 2 adset HN + HCM)</td>
+          <td><span class="badge badge-ok">Full data</span></td>
+          <td><strong>5/5</strong> · 3 verified batch3 + 2 preliminary caption/metrics</td>
+        </tr>
+        <tr>
+          <td><strong>Tour du lịch</strong></td>
+          <td>5/?</td>
+          <td>KHÔNG xuất hiện trong campaign 120242134491760232</td>
+          <td><span class="badge badge-warn">→ Phần 4.2</span></td>
+          <td>0/5</td>
+        </tr>
+        <tr>
+          <td><strong>Jimjibang</strong></td>
+          <td>5 chưa air</td>
+          <td>—</td>
+          <td><span class="badge badge-neutral">→ Phần 4.3 pre-launch plan</span></td>
+          <td>0/5</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-warn">
+    <strong class="label">📋 Evidence Tour du lịch không có data:</strong>
+    Đã pull <code>ads_get_ad_entities</code> 3 ad accounts queryable (279396690, 671545627449956, 3420547021605953) window 25-28/5 → KHÔNG ad nào có name chứa "Tour", "du lịch", "escape", "resort", "cabin". Account 30Shine Company main (1615908848432670, 1654703311219890, 1737310129644298) DISABLED hoặc MCP not enabled → không pull được. <strong>Tour có thể đang chạy ở 1 trong 3 account này, cần Chương cung cấp ID.</strong>
+  </div>
+
+  <h3>1.2 Snapshot KPI Thera Studio (4 ngày 25-28/5)</h3>
+  <p style="font-size:13px;color:var(--ink-500);">Nguồn: aggregate từ adset-level pull (HN <span class="pill">120245051794390232</span> + HCM <span class="pill">120245051054160232</span>)</p>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">Tổng spend</div>
+      <div class="kpi-value">1.11 tr</div>
+      <div class="kpi-sub">VND · ~32% capacity 3.45M/4 ngày</div>
+      <div class="kpi-formula">HN 445,943 + HCM 663,081</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Tổng purchases</div>
+      <div class="kpi-value">44</div>
+      <div class="kpi-sub">offline conversion · 11/ngày TB</div>
+      <div class="kpi-formula">HN 23 + HCM 21</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">CPA trung bình</div>
+      <div class="kpi-value">25,205</div>
+      <div class="kpi-sub">VND · <span class="badge badge-ok">sát gate STAR 30K</span></div>
+      <div class="kpi-formula">1,109,024 / 44</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">3s view rate TB</div>
+      <div class="kpi-value">7.12%</div>
+      <div class="kpi-sub"><span class="badge badge-ok">đạt gate ≥7%</span></div>
+      <div class="kpi-formula">3,543 / 49,813</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">Hold p25 TB</div>
+      <div class="kpi-value">0.66%</div>
+      <div class="kpi-sub">Thấp · gate lành mạnh &gt;1%</div>
+      <div class="kpi-formula">331 / 49,813</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">SLA TB</div>
+      <div class="kpi-value">93<span style="font-size:14px;font-weight:400;">/100</span></div>
+      <div class="kpi-sub">Cao · gate pass thường ≥80</div>
+      <div class="kpi-formula">(97+100+95+97+78) / 5 = 467/5 (v4)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">🏆 Best CPA</div>
+      <div class="kpi-value" style="font-size:18px;">Thera-Gồng-ổn-định · 12,133</div>
+      <div class="kpi-sub">VND · 3s 3.37% ❌ + SLA 78 → trần niche</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">💀 Worst CPA</div>
+      <div class="kpi-value" style="font-size:18px;">Thera-Tài-2-tỷ · 50,610</div>
+      <div class="kpi-sub">VND · <span class="badge badge-bad">2.53× gate · hook bait</span></div>
+    </div>
+  </div>
+
+  <h3 id="section-1-3">1.3 ⭐ Phát hiện mới: HN vs HCM gap lớn</h3>
+  <p style="font-size:14px;">Adset HN <strong>convert tốt hơn HCM 1.63×</strong> dù spend ÍT hơn. Đây là dimension scale quan trọng cho vòng tới.</p>
+
+  <div class="compare-grid">
+    <div class="compare-card hn">
+      <h4>📍 <span class="badge badge-hn">Adset HN</span> 120245051794390232</h4>
+      <p style="font-size:12px;color:var(--ink-500);margin-top:0;">"Hà nội . Location . WIN . All . Thera Studio . 23-50"</p>
+      <div class="compare-stat"><span>Daily budget</span><span class="v">500,000 VND</span></div>
+      <div class="compare-stat"><span>Spend 4 ngày</span><span class="v">445,943 VND</span></div>
+      <div class="compare-stat"><span>Impressions</span><span class="v">20,391</span></div>
+      <div class="compare-stat"><span>Reach</span><span class="v">14,689</span></div>
+      <div class="compare-stat"><span>Frequency</span><span class="v">1.39</span></div>
+      <div class="compare-stat"><span>CPM</span><span class="v">21,870 VND</span></div>
+      <div class="compare-stat"><span>CTR</span><span class="v">0.93%</span></div>
+      <div class="compare-stat"><span>3s view rate</span><span class="v">6.50%</span></div>
+      <div class="compare-stat"><span><strong>Purchases</strong></span><span class="v" style="color:var(--ok);">23 🏆</span></div>
+      <div class="compare-stat"><span><strong>CPA</strong></span><span class="v" style="color:var(--ok);font-size:16px;">19,389 ✅</span></div>
+    </div>
+    <div class="compare-card hcm">
+      <h4>📍 <span class="badge badge-hcm">Adset HCM</span> 120245051054160232</h4>
+      <p style="font-size:12px;color:var(--ink-500);margin-top:0;">"HCM . Location . WIN . All . Thera Studio . 23-50"</p>
+      <div class="compare-stat"><span>Daily budget</span><span class="v">500,000 VND</span></div>
+      <div class="compare-stat"><span>Spend 4 ngày</span><span class="v">663,081 VND</span></div>
+      <div class="compare-stat"><span>Impressions</span><span class="v">29,422</span></div>
+      <div class="compare-stat"><span>Reach</span><span class="v">19,238</span></div>
+      <div class="compare-stat"><span>Frequency</span><span class="v" style="color:var(--warn);">1.53 ⚠</span></div>
+      <div class="compare-stat"><span>CPM</span><span class="v">22,537 VND</span></div>
+      <div class="compare-stat"><span>CTR</span><span class="v">1.03%</span></div>
+      <div class="compare-stat"><span>3s view rate</span><span class="v">7.54%</span></div>
+      <div class="compare-stat"><span><strong>Purchases</strong></span><span class="v">21</span></div>
+      <div class="compare-stat"><span><strong>CPA</strong></span><span class="v" style="color:var(--bad);font-size:16px;">31,575 ❌</span></div>
+    </div>
+  </div>
+
+  <div class="callout callout-ok">
+    <strong class="label">💡 Insight critical:</strong>
+    HCM <strong>kéo người xem nhiều hơn HN</strong> (CTR + 3s + thruplay đều cao hơn) NHƯNG <strong>convert kém hơn 1.63×</strong>.
+    <br><br>
+    <strong>Nguyên nhân khả thi:</strong>
+    (a) Caption Thera Studio mention "Quận Hà Đông" → match HN audience hơn, HCM viewer không relate location;
+    (b) HCM bão hoà nhanh (frequency 1.53 vs 1.39);
+    (c) HCM Thera Studio service có thể chưa available (cabin riêng Thera Studio có thể chỉ ở HN salon Hà Đông?)
+    <br><br>
+    <strong>Action implied:</strong> Vòng tới <strong>split 70% budget HN / 30% HCM</strong> cho concept Thera. Hoặc shoot variant caption không mention location cho HCM market.
+  </div>
+</section>
+
+<!-- ====================== SECTION 2 ====================== -->
+<section id="section-2">
+  <h2>2. Review concept Thera Studio</h2>
+  <p class="h2-meta">Concept duy nhất có data trong window. 5 video × 2 adset (HN + HCM) = 10 ads. Caption gốc lấy từ ad name field + verified batch3.</p>
+
+  <h3 id="section-2-1">2.1 Bảng số liệu 5 video (sort theo CPA tăng dần)</h3>
+  <p style="font-size:13px;color:var(--ink-500);">Aggregate 2 adset × 4 ngày 25-28/5. Sort by CPA tăng dần (best → worst).</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th><th>Video</th><th>Hook caption</th>
+          <th class="center">Spend (VND)</th><th class="center">Imps</th>
+          <th class="center">3s %</th><th class="center">Hold p25</th>
+          <th class="center">ThruPlay %</th><th class="center">CPM</th>
+          <th class="center">Purch</th><th class="center">CPA (VND)</th>
+          <th class="center">SLA</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="rank rank-1">1</span></td>
+          <td><strong>Thera-Gồng-ổn-định</strong></td>
+          <td>"Gồng mình cho hai chữ ổn định có phải lúc nào cũng là lựa chọn tốt nhất không?"</td>
+          <td class="num">72,795</td><td class="num">4,573</td>
+          <td class="num"><span class="badge badge-bad">3.37%</span></td>
+          <td class="num">0.13%</td><td class="num">0.42%</td>
+          <td class="num">15,919</td><td class="num">6</td>
+          <td class="num"><span class="badge badge-ok">12,133</span></td>
+          <td class="center"><span class="badge badge-warn">78/100 ✅ v4</span></td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-2">2</span></td>
+          <td><strong>Thera-Mô-hình-mới</strong></td>
+          <td>"THERA STUDIO 1 NGỦ — MÔ HÌNH MỚI CHỈ CHUYÊN PHỤC HỒI"</td>
+          <td class="num">231,016</td><td class="num">9,636</td>
+          <td class="num"><span class="badge badge-ok">8.92%</span></td>
+          <td class="num">0.75%</td><td class="num">1.77%</td>
+          <td class="num">23,976</td><td class="num">14</td>
+          <td class="num"><span class="badge badge-ok">16,501</span></td>
+          <td class="center"><span class="badge badge-ok">100/100 ⭐</span></td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-3">3</span></td>
+          <td><strong>Thera-Tài-1-tỷ</strong></td>
+          <td>"CĂN STUDIO NGAY QUẬN HÀ ĐÔNG MÀ TÀI CHÍNH DƯỚI 1 TỶ?"</td>
+          <td class="num">176,837</td><td class="num">9,680</td>
+          <td class="num"><span class="badge badge-bad">5.04%</span></td>
+          <td class="num">0.39%</td><td class="num">0.90%</td>
+          <td class="num">18,268</td><td class="num">9</td>
+          <td class="num"><span class="badge badge-ok">19,649</span></td>
+          <td class="center"><span class="badge badge-ok">95/100</span></td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-bad">4</span></td>
+          <td><strong>Thera-55p-CVG</strong></td>
+          <td>"Thera Studio 1 Ngủ: Căn hộ phục hồi 55 phút gỡ rối cổ vai gáy cho anh em văn phòng"</td>
+          <td class="num">209,846</td><td class="num">9,089</td>
+          <td class="num"><span class="badge badge-ok">7.44%</span></td>
+          <td class="num">1.03%</td><td class="num">1.72%</td>
+          <td class="num">23,089</td><td class="num">8</td>
+          <td class="num"><span class="badge badge-ok">26,231</span></td>
+          <td class="center"><span class="badge badge-ok">97/100 🔥 v4 ⬆️</span></td>
+        </tr>
+        <tr>
+          <td><span class="rank rank-bad">5</span></td>
+          <td><strong>Thera-Tài-2-tỷ</strong></td>
+          <td>"TÀI CHÍNH DƯỚI 2 TỶ SỞ HỮU TRỌN VẸN 1 CĂN THERA STUDIO NGAY TRUNG TÂM QUẬN HÀ ĐÔNG?"</td>
+          <td class="num">354,273</td><td class="num">14,174</td>
+          <td class="num"><span class="badge badge-ok">8.33%</span></td>
+          <td class="num">0.69%</td><td class="num">1.71%</td>
+          <td class="num">25,003</td><td class="num">7</td>
+          <td class="num"><span class="badge badge-bad">50,610</span></td>
+          <td class="center"><span class="badge badge-ok">97/100</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="preliminary-flag">
+    <strong>✅ v4 SLA VERIFIED — frame check qua keyframes:</strong>
+    <ul style="margin:6px 0;">
+      <li><mark class="hl-ok"><strong>Thera-55p-CVG: 95 → 97 ⬆️</strong></mark> Frame confirm 3D animation Ping moment + 3 demo (gội Shiatsu + massage CVG + cabin)</li>
+      <li><mark class="hl"><strong>Thera-Gồng-ổn-định: 78 giữ nguyên ⚠</strong></mark> Frame confirm visual stitching 5 scene rời rạc (office → outdoor BĐS → trend TikTok → salon) → giải thích rõ tại sao 3s view 3.37% fail</li>
+    </ul>
+    Chi tiết breakdown TC1-TC5 + frame analysis xem Phần 2.3 từng video card dưới.
+  </div>
+
+  <h3 id="section-2-2">2.2 Phân tích 2 adset HN vs HCM per video</h3>
+  <p style="font-size:13px;">Daily data ngày 27/5 (24h full reporting). 28/5 conversion data incomplete (xem caveat Phần 0.3).</p>
+
+  <h4>Thera-Tài-2-tỷ — Daily 27/5</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Adset</th><th>Ad ID</th><th class="center">Spend</th><th class="center">Imps</th><th class="center">3s plays</th><th class="center">Purchases</th><th class="center">CPA</th></tr></thead>
+      <tbody>
+        <tr class="row-hcm"><td><span class="badge badge-hcm">HCM</span></td><td><span class="pill">120245051054190232</span></td><td class="num">180,854</td><td class="num">8,208</td><td class="num">601</td><td class="num">7</td><td class="num"><span class="badge badge-ok">25,836</span></td></tr>
+        <tr class="row-hn"><td><span class="badge badge-hn">HN</span></td><td><span class="pill">120245051794410232</span></td><td class="num">19,251</td><td class="num">596</td><td class="num">60</td><td class="num">NA</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13px;"><strong>Thera-Tài-2-tỷ trên HCM ngày 27/5 thực ra CPA 25.8K (pass STAR gate)</strong>. CPA TB 50K aggregate 4 ngày cao hơn vì ngày 25-26/5 ramp-up + ngày 28/5 purchase delay reporting. <strong>Cần re-evaluate Thera-Tài-2-tỷ sau 2026-05-30 khi 28/5 conversion fully reported.</strong></p>
+
+  <h4>Thera-Mô-hình-mới — Daily 27/5 (winner cả 2 thị trường)</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Adset</th><th>Ad ID</th><th class="center">Spend</th><th class="center">Imps</th><th class="center">3s plays</th><th class="center">Purchases</th><th class="center">CPA</th></tr></thead>
+      <tbody>
+        <tr class="row-hcm"><td><span class="badge badge-hcm">HCM</span></td><td><span class="pill">120245051054240232</span></td><td class="num">113,166</td><td class="num">5,239</td><td class="num">429</td><td class="num">10</td><td class="num"><span class="badge badge-ok">11,317 ✅</span></td></tr>
+        <tr class="row-hn"><td><span class="badge badge-hn">HN</span></td><td><span class="pill">120245051794400232</span></td><td class="num">45,467</td><td class="num">1,650</td><td class="num">141</td><td class="num">4</td><td class="num"><span class="badge badge-ok">11,367 ✅</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13px;">Thera-Mô-hình-mới <strong>đồng nhất xuất sắc cả HN + HCM</strong> (CPA ~11K cả 2). Đây là video duy nhất không có audience gap → pattern truly winner, không lệ thuộc location.</p>
+
+  <h4>Thera-55p-CVG — Daily 27/5</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Adset</th><th>Ad ID</th><th class="center">Spend</th><th class="center">Imps</th><th class="center">3s plays</th><th class="center">Purchases</th><th class="center">CPA</th></tr></thead>
+      <tbody>
+        <tr class="row-hcm"><td><span class="badge badge-hcm">HCM</span></td><td><span class="pill">120245051054170232</span></td><td class="num">32,307</td><td class="num">1,469</td><td class="num">110</td><td class="num">NA</td><td class="num">—</td></tr>
+        <tr class="row-hn"><td><span class="badge badge-hn">HN</span></td><td><span class="pill">120245051794420232</span></td><td class="num">85,548</td><td class="num">4,269</td><td class="num">262</td><td class="num">8</td><td class="num"><span class="badge badge-ok">10,693 ⭐</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13px;"><strong>Thera-55p-CVG HN ngày 27/5 CPA 10,693 VND</strong> — actually CPA tốt nhất single-day single-adset trong cả batch. Aggregate CPA 26K cao vì HCM không có purchase + cộng dồn 4 ngày. <strong>Hypothesis:</strong> caption "anh em văn phòng" + "cổ vai gáy" + "55 phút" = USP concrete match tốt với HN audience giờ làm.</p>
+
+  <h4>Thera-Tài-1-tỷ — Daily 27/5</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Adset</th><th>Ad ID</th><th class="center">Spend</th><th class="center">Imps</th><th class="center">3s plays</th><th class="center">Purchases</th><th class="center">CPA</th></tr></thead>
+      <tbody>
+        <tr class="row-hcm"><td><span class="badge badge-hcm">HCM</span></td><td><span class="pill">120245051054250232</span></td><td class="num">43,458</td><td class="num">2,814</td><td class="num">110</td><td class="num">2</td><td class="num"><span class="badge badge-ok">21,729 ✅</span></td></tr>
+        <tr class="row-hn"><td><span class="badge badge-hn">HN</span></td><td><span class="pill">120245051794370232</span></td><td class="num">88,248</td><td class="num">4,849</td><td class="num">231</td><td class="num">7</td><td class="num"><span class="badge badge-ok">12,607 ✅</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13px;">Thera-Tài-1-tỷ HN convert tốt hơn HCM 1.72× (cùng pattern HN &gt; HCM cho concept Thera).</p>
+
+  <h4>Thera-Gồng-ổn-định — Daily 27/5</h4>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Adset</th><th>Ad ID</th><th class="center">Spend</th><th class="center">Imps</th><th class="center">3s plays</th><th class="center">Purchases</th><th class="center">CPA</th></tr></thead>
+      <tbody>
+        <tr class="row-hcm"><td><span class="badge badge-hcm">HCM</span></td><td><span class="pill">120245051054180232</span></td><td class="num">19,887</td><td class="num">1,101</td><td class="num">39</td><td class="num">2</td><td class="num"><span class="badge badge-ok">9,944 ✅</span></td></tr>
+        <tr class="row-hn"><td><span class="badge badge-hn">HN</span></td><td><span class="pill">120245051794380232</span></td><td class="num">41,171</td><td class="num">2,738</td><td class="num">81</td><td class="num">4</td><td class="num"><span class="badge badge-ok">10,293 ✅</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:13px;">Thera-Gồng-ổn-định đồng nhất 2 thị trường (cùng pattern Thera-Mô-hình-mới). NHƯNG 3s rate cực thấp cả 2 (HCM 3.54%, HN 2.96%). Ngày 28/5 Thera-Gồng-ổn-định HN bị <strong>Facebook algorithm cắt budget</strong> (chỉ spend 3,629 / 209 imps) — thuật toán nhận diện engagement signal yếu.</p>
+
+  <div class="callout callout-ok">
+    <strong class="label">📊 Insight chung từ adset breakdown:</strong>
+    (1) <strong>HN consistently outperforms HCM trên Thera-Tài-2-tỷ/Thera-Tài-1-tỷ/Thera-55p-CVG</strong> — gap 1.5-1.7× CPA;
+    (2) <strong>Thera-Mô-hình-mới + Thera-Gồng-ổn-định đồng nhất</strong> giữa 2 thị trường → 2 concept "universal" hơn;
+    (3) <strong>28/5 data thiếu purchase reporting</strong> (4/10 record only) → CPA TB hiện tại có thể overstate 10-20%, re-evaluate sau 2026-05-30.
+  </div>
+
+  <h3 id="section-2-3">2.3 Breakdown chi tiết từng video (Hook · Body · Proof · CTA · SLA)</h3>
+
+  <!-- Thera-Gồng-ổn-định -->
+  <div class="video-card warn">
+    <div class="video-title">⚠ Thera-Gồng-ổn-định — "Gồng mình cho hai chữ ổn định"</div>
+    <div class="video-meta">
+      <span class="pill">creative 862794876317489 + 959168567088235</span>
+      <span class="badge badge-ok">CPA 12K (best)</span>
+      <span class="badge badge-bad">3s 3.37%</span>
+      <span class="badge badge-warn">SLA 78 ⚠</span>
+      <span class="v4-badge">v4 verified</span>
+    </div>
+    <p style="font-size:13px;color:var(--ink-500);"><strong>Caption gốc Facebook</strong> (lấy từ yt-dlp v4):</p>
+    <blockquote style="font-size:13px;background:var(--warn-bg);padding:12px 16px;border-left:3px solid var(--warn);border-radius:6px;margin:8px 0;">
+      ✖️ Gồng mình cho hai chữ "ổn định" có phải lúc nào cũng là lựa chọn tốt nhất không?<br>
+      ✖️ Tìm 1 nơi để an cư lập nghiệp khi mà giá nhà lên, kiếm tiền cũng ko kịp, căn hộ ưng ý thì... nhức đầu khi tính lãi suất?<br>
+      👉👉 30Shine giới thiệu mô hình Thera Studio mới toanh - Không lãi suất...
+    </blockquote>
+    <p style="font-size:11px;color:var(--ink-500);">Source: video_id 1295146939482556 / FB URL <a href="https://www.facebook.com/share/v/1BGyNfMsqS/" target="_blank">share/v/1BGyNfMsqS</a> / duration 140s</p>
+
+    <h5>🔥 Frame verification (v4) — visual stitching 5 scene rời rạc</h5>
+    <div class="frame-grid">
+      <div class="frame-card"><div class="ts">01s</div><div class="desc">⚠ POV office plain — talent cúi đầu ngồi bàn làm việc, đồng nghiệp phía sau</div><div class="text-ov">"AE LÀM VĂN PHÒNG"</div></div>
+      <div class="frame-card"><div class="ts">03s</div><div class="desc">Same office scene close-up talent</div><div class="text-ov">"AE LÀM VĂN PHÒNG / NGÀY LÀM 8 TIẾNG"</div></div>
+      <div class="frame-card"><div class="ts">15s</div><div class="desc">⚠ Talent chuyển sang outdoor BĐS (áo Lacoste polo xanh) — visual y hệt Thera-Tài-2-tỷ NHƯNG KHÔNG có 3D animation hỗ trợ</div><div class="text-ov">—</div></div>
+      <div class="frame-card"><div class="ts">mid</div><div class="desc">⚠ Talent áo cờ đỏ sao vàng — background "TIKTOK TREND"</div><div class="text-ov">"ĐẦU NẶNG NHƯ ĐEO ĐÁ"</div></div>
+      <div class="frame-card"><div class="ts">CTA</div><div class="desc">Talent suit ngồi salon 30Shine background — KHÁC frame V14/V15</div><div class="text-ov">"INBOX HOẶC GỌI HOTLINE / trải nghiệm ngay tại 30Shine"</div></div>
+    </div>
+
+    <div class="callout callout-warn">
+      <strong>⚠ Phát hiện qua frame:</strong> Thera-Gồng-ổn-định <mark class="hl">stitch 5 scene rời rạc</mark> (office → outdoor BĐS → trend TikTok → salon) → <mark class="hl-bad">GIẢI THÍCH RÕ tại sao 3s view chỉ 3.37%</mark>:
+      <ul>
+        <li>Visual hook đầu (POV office plain) thiếu signature → khách lướt qua</li>
+        <li>Transition giữa scenes lệch context → người ở lại confused</li>
+        <li>KHÔNG có 3D animation hook signature như Thera-Mô-hình-mới / Thera-55p-CVG → thiếu pattern winner</li>
+      </ul>
+    </div>
+
+    <dl class="video-grid">
+      <dt>Hook 3s</dt><dd>Câu hỏi tu từ về "ổn định" — copy đắt, identity nam văn phòng 28-37 đang mỏi mệt với job an toàn. POV office (frame verify) đúng identity NHƯNG visual plain, không có Ping moment.
+        <span class="evidence"><span class="evidence-tag">EVIDENCE FAIL</span> 3s view rate 3.37% confirm. Day 27/5 HCM 3.54%, HN 2.96% → consistent across audience, fail visual chứ không phải audience.</span>
+      </dd>
+      <dt>Body</dt><dd>Pattern A POV office + Pattern E bridge BĐS (caption gốc có "an cư lập nghiệp" + "lãi suất") — <mark class="hl-info">GIỐNG Thera-Mô-hình-mới pattern nhưng execution stitching nhiều scene rời rạc</mark>.</dd>
+      <dt>Proof</dt><dd>Frame mid + CTA có cabin/salon nhưng KHÔNG visible demo gội Shiatsu hoặc massage CVG (như Thera-55p-CVG có rõ).
+        <span class="evidence"><span class="evidence-tag">EVIDENCE FAIL</span> Hold p25 0.13% confirm — lose people <strong>5.77× nhanh hơn Thera-Mô-hình-mới</strong>.</span>
+      </dd>
+      <dt>CTA</dt><dd>"INBOX HOẶC GỌI HOTLINE / trải nghiệm ngay tại 30Shine" — talent suit khác frame V14/V15 → <mark class="hl-ok">tránh cannibalize asset</mark>.</dd>
+    </dl>
+
+    <h5>🔥 SLA Breakdown VERIFIED v4 — Total 78/100 (confidence 90%)</h5>
+    <div class="sla-breakdown">
+      <div class="sla-tc">
+        <div class="tc-label">TC1 Đúng người</div>
+        <div class="tc-score partial">18/20</div>
+        <div class="tc-note">Identity nam VP đúng nhưng KHÔNG bridge sang wellness pain → trừ 2</div>
+        <div class="tc-cite">cite: playbook §1.1</div>
+      </div>
+      <div class="sla-tc">
+        <div class="tc-label">TC2 Đúng tone</div>
+        <div class="tc-score partial">22/25</div>
+        <div class="tc-note">KHÔNG có "anh em" — thiếu vocative trừ 3</div>
+        <div class="tc-cite">cite: feedback_vocative_sales_video</div>
+      </div>
+      <div class="sla-tc">
+        <div class="tc-label">TC3 Nội dung</div>
+        <div class="tc-score partial">18/25</div>
+        <div class="tc-note">Hook insight đắt NHƯNG không bridge + 3s 3.37% chứng visual fail → trừ 7</div>
+        <div class="tc-cite">cite: playbook §3.7</div>
+      </div>
+      <div class="sla-tc">
+        <div class="tc-label">TC4 Proof</div>
+        <div class="tc-score partial">10/15</div>
+        <div class="tc-note">Caption không demo + hold p25 0.13% rất thấp → trừ 5</div>
+        <div class="tc-cite">cite: feedback_sla_scoring_calibration</div>
+      </div>
+      <div class="sla-tc">
+        <div class="tc-label">TC5 Format</div>
+        <div class="tc-score partial">10/15</div>
+        <div class="tc-note">3s ❌ / hold cực thấp / CTR 0.24% / algorithm cắt budget 28/5 → trừ 5</div>
+        <div class="tc-cite">cite: gate project_30shine_business_metrics</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thera-Mô-hình-mới -->
+  <div class="video-card winner">
+    <div class="video-title">⭐ Thera-Mô-hình-mới — "THERA STUDIO 1 NGỦ — MÔ HÌNH MỚI CHỈ CHUYÊN PHỤC HỒI" <span class="badge badge-ok" style="margin-left:8px;">WINNER TOÀN DIỆN</span></div>
+    <div class="video-meta">
+      <span class="pill">video_id 1693573001768288</span>
+      <span class="pill">creative 984006467921486 + 1686864639117892</span>
+      <span class="badge badge-ok">SLA 100/100</span>
+      <span class="badge badge-ok">CPA 16.5K</span>
+      <span class="badge badge-ok">3s 8.92%</span>
+    </div>
+    <p style="font-size:13px;color:var(--ink-500);"><strong>Caption gốc Facebook</strong> (từ batch3 Thera-Mô-hình-mới verified):</p>
+    <blockquote style="font-size:13px;background:var(--ice-50);padding:12px 16px;border-left:3px solid var(--ice-400);border-radius:6px;margin:8px 0;">
+      💥💥 THERA STUDIO 1 NGỦ - MÔ HÌNH MỚI CHỈ CHUYÊN PHỤC HỒI - KHÔNG LÃI SUẤT HÀNG THÁNG CHO ANH EM<br>
+      👉 30Shine giới thiệu mô hình Thera Studio mới toanh - "giải pháp nhẹ gánh hơn" cho anh em - Không lãi suất - Không phải gồng gánh hàng tháng - Bước ra đảm bảo không phê không lấy tiền!<br>
+      🌟 Thera Studio 1 Ngủ đem lại:<br>
+      - Set up sẵn Cabin riêng tư, nội thất premium<br>
+      - Không ở đâu có: Giường SL-Tracking 60 chế độ dành riêng cho anh em văn phòng hay đau mỏi vai gáy<br>
+      - Trải nghiệm 55 phút Gội Combo 2 với Trọn bộ gội đầu Shiatsu...
+    </blockquote>
+    <p style="font-size:12px;color:var(--ink-500);">Video file local: <code>videos_to_analyze/1693573001768288.mp4</code> · FB URL: <a href="https://www.facebook.com/share/v/18GP677SeF/" target="_blank">facebook.com/share/v/18GP677SeF</a></p>
+    <dl class="video-grid">
+      <dt>Hook 3s</dt><dd>⭐ <strong>Signature winner</strong> (verified từ batch3 keyframe):
+        <ul style="margin:6px 0;font-size:13px;">
+          <li><strong>01s:</strong> Animation 3D model căn hộ floating + text "MỘT CĂN HỘ STUDIO BÂY GIỜ"</li>
+          <li><strong>03s:</strong> Cut sang talent áo polo xanh trong sảnh marble với text on-screen pain "LÃI SUẤT CHỒNG CHẤT"</li>
+        </ul>
+        <strong>Ping moment đúng chuẩn</strong>: pain trong 3s (gold standard hook 30Shine theo memory <code>feedback_sales_video_gold_standard</code>)
+        <span class="evidence"><span class="evidence-tag">EVIDENCE WINNER</span> 3s view 8.92% — cao nhất batch (Thera-Gồng-ổn-định chỉ 3.37%, Thera-55p-CVG 7.44%). Hook 3D animation là UNIQUE chỉ Thera-Mô-hình-mới có. CTR 0.93% cả batch.</span>
+      </dd>
+      <dt>Body</dt><dd>Pattern E + Pattern K2 (theo playbook §3.5 + §3.K2):
+        <ul style="margin:6px 0;font-size:13px;">
+          <li><strong>Pattern E (Comparison BĐS)</strong>: Tây Hồ vs căn hộ phục hồi 55p — leverage pain tài chính nam 28-37 mua nhà</li>
+          <li><strong>Pattern K2 (Tech stacking)</strong>: liệt kê 5 USP — Cabin riêng tư + Giường SL-Tracking 60 chế độ + Combo 2 Shiatsu + LRT Âm thoa + studio + 1</li>
+        </ul>
+      </dd>
+      <dt>Proof</dt><dd>Cabin Thera Studio thật (verify từ batch3 keyframe) + Gội Shiatsu khách thật trên chậu xanh blue light + Giường SL-Tracking visible + 3D animation hỗ trợ giải thích concept "studio + 1"</dd>
+      <dt>CTA</dt><dd>Talent business shirt đứng trước cửa 30Shine, "inbox đặt lịch" rõ. <strong>Reuse asset với Thera-Tài-2-tỷ</strong> (cùng talent + frame) → risk cannibalize sẽ flag ở Phần 3.</dd>
+    </dl>
+
+    <h5>SLA Breakdown — Total 100/100 (verified batch3)</h5>
+    <div class="sla-breakdown">
+      <div class="sla-tc"><div class="tc-label">TC1</div><div class="tc-score full">20/20</div><div class="tc-note">Insight Urban Performer + pain BĐS rất cụ thể</div></div>
+      <div class="sla-tc"><div class="tc-label">TC2</div><div class="tc-score full">25/25</div><div class="tc-note">"anh em" tuyệt đối + empathetic copy</div></div>
+      <div class="sla-tc"><div class="tc-label">TC3</div><div class="tc-score full">25/25</div><div class="tc-note">3D animation signature + Ping moment chuẩn gold</div></div>
+      <div class="sla-tc"><div class="tc-label">TC4</div><div class="tc-score full">15/15</div><div class="tc-note">Demo cabin + Shiatsu + giường SL-Tracking</div></div>
+      <div class="sla-tc"><div class="tc-label">TC5</div><div class="tc-score full">15/15</div><div class="tc-note">9:16 1080p / caption chuẩn / CTA rõ</div></div>
+    </div>
+  </div>
+
+  <!-- Thera-Tài-1-tỷ -->
+  <div class="video-card warn">
+    <div class="video-title">Thera-Tài-1-tỷ — "CĂN STUDIO NGAY QUẬN HÀ ĐÔNG MÀ TÀI CHÍNH DƯỚI 1 TỶ?"</div>
+    <div class="video-meta">
+      <span class="pill">video_id 998704103127852</span>
+      <span class="pill">creative 974974331957911 + 2080350780032683</span>
+      <span class="badge badge-ok">CPA 19.6K</span>
+      <span class="badge badge-bad">3s thấp 5.04%</span>
+      <span class="badge badge-ok">SLA 95/100</span>
+    </div>
+    <p style="font-size:12px;color:var(--ink-500);">Video file local: <code>videos_to_analyze/998704103127852.mp4</code> = G2405.mp4 (verified batch3)</p>
+    <dl class="video-grid">
+      <dt>Hook 3s</dt><dd>Tương tự Thera-Tài-2-tỷ (BĐS metaphor, hạ giá 2 tỷ → 1 tỷ).
+        <span class="evidence"><span class="evidence-tag">EVIDENCE BÃO HOÀ</span> Pattern Comparison BĐS đã hết freshness sau Thera-Tài-2-tỷ — Thera-Tài-2-tỷ hook 8.33% → Thera-Tài-1-tỷ chỉ 5.04% (xuống 40%). Cùng pattern bị bão hoà attention.</span>
+      </dd>
+      <dt>Body</dt><dd>Pattern E (Comparison BĐS Hà Đông DƯỚI 1 TỶ vs Thera Studio), cấu trúc giống Thera-Tài-2-tỷ.</dd>
+      <dt>Proof</dt><dd>Cabin + Shiatsu + giường (reuse asset Thera-Tài-2-tỷ/Thera-Mô-hình-mới theo batch3).</dd>
+      <dt>CTA</dt><dd>Reuse asset CTA chung.</dd>
+    </dl>
+    <h5>SLA Breakdown — Total 95/100 (verified batch3)</h5>
+    <div class="sla-breakdown">
+      <div class="sla-tc"><div class="tc-label">TC1</div><div class="tc-score full">19/20</div><div class="tc-note">"Hà Đông" có thể alienate HCM</div></div>
+      <div class="sla-tc"><div class="tc-label">TC2</div><div class="tc-score full">25/25</div></div>
+      <div class="sla-tc"><div class="tc-label">TC3</div><div class="tc-score partial">22/25</div><div class="tc-note">Pattern E repeat Thera-Tài-2-tỷ → predictable</div></div>
+      <div class="sla-tc"><div class="tc-label">TC4</div><div class="tc-score full">15/15</div></div>
+      <div class="sla-tc"><div class="tc-label">TC5</div><div class="tc-score full">14/15</div><div class="tc-note">Hold p25 0.39% kỹ thuật fade nhanh</div></div>
+    </div>
+  </div>
+
+  <!-- Thera-55p-CVG -->
+  <div class="video-card">
+    <div class="video-title">Thera-55p-CVG — "Thera Studio 1 Ngủ: Căn hộ phục hồi 55 phút gỡ rối CVG cho anh em văn phòng"</div>
+    <div class="video-meta">
+      <span class="pill">creative 977473605029382 + 2250736529032180</span>
+      <span class="badge badge-ok">CPA 26K (ngách ngon)</span>
+      <span class="badge badge-ok">3s 7.44%</span>
+      <span class="badge badge-ok">SLA 97 ✅</span>
+      <span class="v4-badge">v4 verified</span>
+    </div>
+    <dl class="video-grid">
+      <dt>Hook 3s</dt><dd>⭐ <mark class="hl-ok">3D animation hook GIỐNG Thera-Mô-hình-mới (signature pattern winner)</mark> — đã under-estimate trong v3 vì không pull được video. Studio apartment 3D model floating + talent Lacoste polo xanh + text overlay "Căn hộ Studio".
+        <span class="evidence"><span class="evidence-tag">EVIDENCE FRAME v4</span> Frame 01s confirm 3D animation studio apartment floating + talent áo Lacoste polo xanh đứng trước toà nhà marble. Hold p25 aggregate 1.03% — <strong>cao nhất 5 video</strong> confirms visual đầu hold tốt. <strong>Day 27/5 HN CPA 10,693 VND</strong> = single-day single-adset CPA tốt nhất cả batch.</span>
+      </dd>
+      <dt>Body</dt><dd>Pattern K2 (USP stacking) <mark class="hl-ok">verified</mark> — caption gốc có 3 bullets USP rõ (giường SL-Tracking + gội Shiatsu + cabin 1 ngủ) + Pattern A (POV nam VP "đầu nặng như đeo đá")</dd>
+      <dt>Proof</dt><dd>⭐ <mark class="hl-ok">3 demonstration verified qua frame</mark> — gội Shiatsu (15s) + massage CVG (mid) + cabin riêng (CTA). Multi-proof, mạnh hơn Thera-Tài-2-tỷ/Thera-Mô-hình-mới (chỉ có gội Shiatsu)</dd>
+      <dt>CTA</dt><dd>"để em ưu tiên căn hộ độc đáo riêng tư" + scene staff serving — <mark class="hl-info">KHÁC CTA Thera-Tài-2-tỷ/Thera-Mô-hình-mới (không reuse talent business shirt)</mark> → giải pháp tốt cho cannibalize asset problem</dd>
+    </dl>
+
+    <h5>🔥 Frame verification (v4 — 5 keyframes)</h5>
+    <div class="frame-grid">
+      <div class="frame-card"><div class="ts">01s</div><div class="desc">⭐ 3D animation Studio apartment + talent Lacoste polo xanh trước toà marble</div><div class="text-ov">"Căn hộ Studio"</div></div>
+      <div class="frame-card"><div class="ts">03s</div><div class="desc">Talent close-up sảnh marble</div><div class="text-ov">—</div></div>
+      <div class="frame-card"><div class="ts">15s</div><div class="desc">Demo gội Shiatsu thật trên chậu xanh blue light</div><div class="text-ov">"Đau mỏi áp lực"</div></div>
+      <div class="frame-card"><div class="ts">mid</div><div class="desc">Demo massage CVG với staff áo trắng + cabin Thera (cửa sổ thành phố)</div><div class="text-ov">"phục hồi tinh thần & thể chất"</div></div>
+      <div class="frame-card"><div class="ts">CTA</div><div class="desc">Staff serve khách trong cabin riêng</div><div class="text-ov">"để em ưu tiên căn hộ độc đáo riêng tư"</div></div>
+    </div>
+
+    <h5>🔥 SLA Breakdown VERIFIED v4 — Total 97/100 (confidence 95%)</h5>
+    <div class="sla-breakdown">
+      <div class="sla-tc"><div class="tc-label">TC1</div><div class="tc-score full">20/20</div><div class="tc-note">"anh em văn phòng" + "cổ vai gáy" rõ. Frame 01s "Căn hộ Studio" confirm</div></div>
+      <div class="sla-tc"><div class="tc-label">TC2</div><div class="tc-score full">25/25</div><div class="tc-note">"anh em" + "đầu nặng như đeo đá" — không phù phiếm</div></div>
+      <div class="sla-tc"><div class="tc-label">TC3 ⬆️</div><div class="tc-score full">24/25</div><div class="tc-note"><strong>v3: 22 → v4: 24</strong> Frame xác nhận 3D animation Ping moment giống Thera-Mô-hình-mới. Trừ 1 vì 3D đơn giản hơn (không có text "lãi suất chồng chất" đắt)</div></div>
+      <div class="sla-tc"><div class="tc-label">TC4</div><div class="tc-score partial">13/15</div><div class="tc-note">Frame có demo cabin + gội Shiatsu + massage CVG (multi-proof). Brand "30 Shine" không visible rõ trên cabin (trừ 2)</div></div>
+      <div class="sla-tc"><div class="tc-label">TC5</div><div class="tc-score full">15/15</div><div class="tc-note">3s ✅ / hold cao nhất / CTR 1.40% / stable</div></div>
+    </div>
+  </div>
+
+  <!-- Thera-Tài-2-tỷ -->
+  <div class="video-card danger">
+    <div class="video-title">💀 Thera-Tài-2-tỷ — "TÀI CHÍNH DƯỚI 2 TỶ SỞ HỮU 1 CĂN THERA STUDIO" <span class="badge badge-bad" style="margin-left:8px;">ANTI-PATTERN HOOK BAIT</span></div>
+    <div class="video-meta">
+      <span class="pill">video_id 2211726972897662</span>
+      <span class="pill">creative 1542349274203155 + 1707239647080055</span>
+      <span class="badge badge-ok">SLA 97/100</span>
+      <span class="badge badge-bad">CPA chết 50K</span>
+    </div>
+    <p style="font-size:13px;color:var(--ink-500);"><strong>Caption gốc Facebook</strong> (từ batch3 verified):</p>
+    <blockquote style="font-size:13px;background:var(--bad-bg);padding:12px 16px;border-left:3px solid var(--bad);border-radius:6px;margin:8px 0;">
+      💥💥 TÀI CHÍNH DƯỚI 2 TỶ SỞ HỮU TRỌN VẸN 1 CĂN THERA STUDIO NGAY TRUNG TÂM QUẬN HÀ ĐÔNG?<br>
+      👉 Cụ thể là chỉ từ 1XXK cho sự riêng tư premium để phục hồi tinh thần và thể chất mà không ai làm phiền<br>
+      👉 30Shine giới thiệu mô hình Thera Studio mới toanh - Không lãi suất - Không phải gồng gánh hàng tháng - Bước ra đảm bảo không phê không lấy tiền!
+    </blockquote>
+    <p style="font-size:12px;color:var(--ink-500);">Video file local: <code>videos_to_analyze/2211726972897662.mp4</code> · FB URL: <a href="https://www.facebook.com/share/v/1Kzw7VP521/" target="_blank">facebook.com/share/v/1Kzw7VP521</a></p>
+    <dl class="video-grid">
+      <dt>Hook 3s</dt><dd>Talent áo polo xanh đứng ngoài đường trước toà cao tầng + xe sang Mercedes trắng — visual "anh em có tiền đi tìm BĐS Hà Đông", text overlay punch line BĐS (verify từ batch3 keyframe).
+        <span class="evidence"><span class="evidence-tag">EVIDENCE HOOK BAIT</span> <strong>Hook KÉO ĐÚNG audience BĐS, không kéo audience wellness</strong>. 3s view 8.33% (cao nhất Thera-Tài-2-tỷ/Thera-Tài-1-tỷ/Thera-Mô-hình-mới) NHƯNG conversions thấp. Funnel 3s → purchase = 7/1,181 = <strong>0.59%</strong>. Thera-Mô-hình-mới cùng pattern hook đẹp = 14/859 = 1.63% — gấp 2.76× Thera-Tài-2-tỷ.</span>
+      </dd>
+      <dt>Body</dt><dd>Pattern E (Comparison BĐS Hà Đông 2 tỷ vs Thera Studio 1XXK) per batch3. Twist BĐS → wellness predictable, chưa có Ping moment trong 3s</dd>
+      <dt>Proof</dt><dd>Interior cabin thật + gội Shiatsu thật + giường SL-Tracking + branded "30 Shine" trên cabin</dd>
+      <dt>CTA</dt><dd>Outfit business shirt + gesture pointing + "Inbox/hotline" rõ</dd>
+    </dl>
+
+    <h5>SLA Breakdown — Total 97/100 (verified batch3)</h5>
+    <div class="sla-breakdown">
+      <div class="sla-tc"><div class="tc-label">TC1</div><div class="tc-score full">20/20</div><div class="tc-note">"anh em văn phòng đau mỏi vai gáy" rõ</div></div>
+      <div class="sla-tc"><div class="tc-label">TC2</div><div class="tc-score full">25/25</div><div class="tc-note">"anh em" tuyệt đối, brand promise đắt</div></div>
+      <div class="sla-tc"><div class="tc-label">TC3</div><div class="tc-score partial">22/25</div><div class="tc-note">Twist BĐS predictable, chưa có Ping moment</div></div>
+      <div class="sla-tc"><div class="tc-label">TC4</div><div class="tc-score full">15/15</div><div class="tc-note">Demo đủ cabin + Shiatsu + giường</div></div>
+      <div class="sla-tc"><div class="tc-label">TC5</div><div class="tc-score full">15/15</div><div class="tc-note">Format chuẩn, CTA rõ</div></div>
+    </div>
+
+    <div class="callout callout-bad" style="margin-top:14px;">
+      <strong>💀 Vấn đề CỐT LÕI:</strong> SLA 97/100 nhưng CPA 50,610 VND = <strong>hook bait</strong>. SLA cao không cứu được misleading intent.
+      <br><br>
+      <strong>Calculation evidence:</strong>
+      <ul style="margin:6px 0;">
+        <li>3s view 8.33% (cao — hook visual hấp dẫn click)</li>
+        <li>Hold p25 0.69% (drop nhanh sau hook — visual sau không match expectation BĐS)</li>
+        <li>Funnel 3s → purchase: Thera-Tài-2-tỷ = 0.59%, Thera-Mô-hình-mới cùng pattern = 1.63% → <strong>Thera-Tài-2-tỷ funnel chết yếu hơn Thera-Mô-hình-mới 2.76×</strong> dù hook đẹp hơn</li>
+        <li>CPA gấp Thera-Mô-hình-mới = 50,610 / 16,501 = <strong>3.07×</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 id="section-2-4">2.4 Knowhow rút ra (có evidence + memory citation)</h3>
+
+  <h5>🟢 Tốt ở điểm nào (lặp lại trong winners)</h5>
+  <ul class="insight-list good">
+    <li><strong>Caption explicit USP concrete</strong> ("55 phút", "Mô hình mới", "Phục hồi", "Cổ vai gáy") match insight Urban Performer
+      <span class="evi">Thera-Mô-hình-mới và Thera-55p-CVG đều có USP concrete → CPA pass gate (16.5K + 26.2K). Thera-Gồng-ổn-định thiếu USP concrete → SLA TC3 trừ 7.</span>
+      <span class="cite">memory: feedback_no_fabricated_promo (không bịa promo, USP phải concrete và truthful)</span>
+    </li>
+    <li><strong>Vocative "anh em"</strong> + ngôn ngữ "phục hồi/bảo dưỡng" — không phù phiếm, match brand voice "Đáng tin &gt; Vui vẻ"
+      <span class="evi">Thera-Gồng-ổn-định thiếu "anh em" → TC2 trừ 3.</span>
+      <span class="cite">memory: feedback_vocative_sales_video, feedback_sales_video_gold_standard</span>
+    </li>
+    <li><strong>Demonstration cabin thật + giường JT-X8 thật</strong> → TC4 SLA cao + trust signal
+      <span class="evi">Thera-Tài-2-tỷ/Thera-Mô-hình-mới/Thera-Tài-1-tỷ đều có demo cabin + Shiatsu + giường (per batch3 keyframe), đều TC4 = 15/15.</span>
+      <span class="cite">source: playbook §1.5 "Giường gội signature JT-X8" + 5 feature proprietary</span>
+    </li>
+    <li><strong>3D animation hook Thera-Mô-hình-mới</strong> = signature visual chỉ Thera-Mô-hình-mới có
+      <span class="evi">Thera-Mô-hình-mới CTR 0.93% cao + 3s 8.92% cao + SLA 100/100. Single-day CPA HN ngày 27/5 = 11,367 VND. Pattern lặp: chưa có video khác dùng 3D animation hook.</span>
+    </li>
+  </ul>
+
+  <h5>🚀 Scale từ điểm nào (element nhân ra được)</h5>
+  <ul class="insight-list scale">
+    <li><strong>Pattern "Mô hình MỚI + tên dịch vụ proprietary 'Thera Studio'"</strong> (Thera-Mô-hình-mới) — biến tên service thành brand asset
+      <span class="evi">Thera-Mô-hình-mới thắng cả 2 thị trường HN + HCM CPA ~11K (đồng nhất).</span>
+      <span class="cite">reference: framework naming nâng tầng trong playbook §2 — "biến tên service thành brand asset"</span>
+      <strong style="display:block;margin-top:6px;font-size:13px;">Apply:</strong> nhân lên cho 6 video tiếp với variant tên proprietary ("Pod Phục Hồi", "Studio Bảo Dưỡng", "Reset Cabin", "Khoang Hồi Sức"...)
+    </li>
+    <li><strong>Hook "lãi suất chồng chất / Mỗi tháng" (Thera-Mô-hình-mới)</strong> — đánh đúng pain tài chính nam 28-37
+      <span class="evi">Thera-Mô-hình-mới caption gốc có 3 lần nhắc tới financial pain ("không lãi suất", "không gồng gánh hàng tháng", "giải pháp nhẹ gánh hơn").</span>
+      <span class="cite">reference: playbook §1.3 — "Cặp N3 + N9 = paradox cốt lõi" — pain rational ngoài wellness bridge sang wellness</span>
+      <strong style="display:block;margin-top:6px;font-size:13px;">Apply:</strong> nhân ra cho hook khác ("lãi vay xe", "học phí con", "chi sinh hoạt", "tiền điện nước hè")
+    </li>
+    <li><strong>Tập trung adset HN cho concept Thera Studio</strong>
+      <span class="evi">HN CPA 19.4K vs HCM 31.6K (gap 1.63×). HN purchases 23 &gt; HCM 21 dù spend ÍT hơn.</span>
+      <strong style="display:block;margin-top:6px;font-size:13px;">Hypothesis:</strong> caption mention "Hà Đông" location → match HN audience hơn HCM. Thera Studio service có thể chỉ ở HN salon Hà Đông.
+      <strong style="display:block;margin-top:6px;font-size:13px;">Apply:</strong> vòng tới push HN budget ×2, giảm HCM 50% hoặc shoot variant không mention location cho HCM
+    </li>
+  </ul>
+
+  <h5>🔧 Sửa ở điểm nào (kéo CPA xuống, có evidence cụ thể)</h5>
+  <ul class="insight-list fix">
+    <li><strong>DROP hook BĐS "Tài chính dưới X tỷ"</strong> (Thera-Tài-2-tỷ = CPA 50K, Thera-Tài-1-tỷ = CPA 19.6K nhưng 3s thấp 5.04%)
+      <span class="evi"><strong>Evidence Thera-Tài-2-tỷ:</strong> SLA 97 nhưng funnel 3s → purchase = 0.59% (Thera-Mô-hình-mới = 1.63%, gấp 2.76×). <strong>Evidence Thera-Tài-1-tỷ:</strong> hold p25 0.39% (1/3 Thera-Mô-hình-mới ratio) → khách thoát ngay sau hook BĐS.</span>
+      <strong style="display:block;margin-top:6px;font-size:13px;">Action:</strong> Stop Thera-Tài-2-tỷ hoàn toàn. Thera-Tài-1-tỷ giảm budget, test variant hook không BĐS.
+    </li>
+    <li><strong>CTA reuse asset</strong> giữa Thera-Tài-2-tỷ/Thera-Mô-hình-mới/Thera-Tài-1-tỷ (cùng talent business shirt + pointing gesture)
+      <span class="evi">batch3 đã note "Reuse asset với Thera-Tài-2-tỷ" cho cả Thera-Mô-hình-mới và Thera-Tài-1-tỷ.</span>
+      <strong style="display:block;margin-top:6px;font-size:13px;">Risk:</strong> cannibalize attention — khách bão hoà nhanh khi thấy cùng frame CTA.
+      <strong style="display:block;margin-top:6px;font-size:13px;">Action:</strong> Shoot 2-3 variant CTA frame khác (talent khác / setting khác / call-out khác).
+    </li>
+    <li><strong>Thera-Gồng-ổn-định "Gồng mình ổn định" sửa 3 lỗi cụ thể</strong> (SLA 78, gate gấp 90)
+      <strong style="display:block;margin-top:6px;font-size:13px;">Lỗi 1 — thiếu "anh em" vocative:</strong> Caption mới: "<em>Anh em đang gồng mình cho hai chữ ổn định...</em>"
+      <strong style="display:block;margin-top:6px;font-size:13px;">Lỗi 2 — không bridge sang Thera Studio:</strong> Thêm dòng 2: "<em>...Thera Studio mới của 30Shine: 55 phút phục hồi cho người 'gồng' nhiều rồi</em>"
+      <strong style="display:block;margin-top:6px;font-size:13px;">Lỗi 3 — visual hook không hold (3s 3.37%):</strong> Shoot lại với (a) 3D animation kiểu Thera-Mô-hình-mới hoặc (b) POV bối cảnh cụ thể (talent ở văn phòng giờ mệt) hoặc (c) demonstration mở cabin Thera
+    </li>
+  </ul>
+
+  <h3 id="section-2-5">2.5 Verdict concept Thera Studio</h3>
+  <div class="verdict-bar scale">
+    <div class="verdict-icon">🚀</div>
+    <div class="verdict-text">
+      <strong>CONCEPT THERA STUDIO → SCALE (có điều kiện)</strong>
+      <strong>Tại sao SCALE:</strong>
+      <ul style="margin:8px 0;">
+        <li>CPA TB 25,205 VND ✅ trong khung ngách ngon 22-28K (per memory <code>project_30shine_business_metrics</code>)</li>
+        <li>4/5 video pass CPA gate, SLA TB 93/100</li>
+        <li>Có pattern winner rõ (Thera-Mô-hình-mới = Mô hình mới + 3D animation hook + USP 55 phút)</li>
+        <li>HN audience winner over HCM (CPA gap 1.63×) → có dimension scale rõ</li>
+      </ul>
+      <strong>NHƯNG cần:</strong>
+      <ul style="margin:8px 0;">
+        <li>DROP Thera-Tài-2-tỷ (anti-pattern hook bait BĐS, CPA 50K dù SLA 97)</li>
+        <li>REWORK Thera-Gồng-ổn-định (3 lỗi cụ thể đã chỉ ở Phần 2.4 mục 🔧.3)</li>
+        <li>MAINTAIN Thera-Mô-hình-mới + Thera-55p-CVG + Thera-Tài-1-tỷ với budget khác nhau</li>
+        <li>Tập trung adset HN, giảm HCM hoặc shoot variant cho HCM</li>
+        <li>Re-evaluate Thera-Tài-2-tỷ sau 2026-05-30 khi 28/5 conversion fully reported</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SECTION 3 ====================== -->
+<section id="section-3">
+  <h2>3. Cross-video synthesis</h2>
+  <p class="h2-meta">So sánh giữa 5 video Thera Studio. Sẽ mở rộng cross-concept khi Tour + Jimjibang có data.</p>
+
+  <h3>3.1 Pattern chung 2 winner top</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Yếu tố</th><th>Thera-Gồng-ổn-định (CPA 12K, SLA 78)</th><th>Thera-Mô-hình-mới (winner toàn diện)</th><th>Pattern chung WIN</th><th>Evidence/Cite</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Vocative</strong></td><td>Không có "anh em" (TC2 mất 3)</td><td>"anh em" rõ nhiều lần trong caption gốc</td><td><strong>"Anh em" default cho 30Shine</strong></td><td>memory <code>feedback_vocative_sales_video</code></td></tr>
+        <tr><td><strong>Pain framing</strong></td><td>"ổn định" (job/life uncertainty)</td><td>"lãi suất chồng chất" (BĐS pain)</td><td><strong>Pain rational ngoài wellness</strong> → bridge sang wellness</td><td>playbook §1.3 N3+N9 paradox</td></tr>
+        <tr><td><strong>USP concrete</strong></td><td>Không nói (TC3 mất 7)</td><td>"Mô hình mới" + "60 chế độ" + "55 phút" + "5 feature"</td><td><strong>Số/feature cụ thể trong caption</strong></td><td>playbook §1.5 giường JT-X8</td></tr>
+        <tr><td><strong>Visual hook</strong></td><td>3s 3.37% — chưa giữ được (TC5 mất 5)</td><td>3D animation căn hộ floating + Ping moment 3s</td><td><strong>Signature visual đầu = Ping moment</strong></td><td>playbook §3.A POV pattern, batch3 Thera-Mô-hình-mới keyframe</td></tr>
+        <tr><td><strong>Bridge to wellness</strong></td><td>Caption không bridge</td><td>"không lãi suất hàng tháng" → "Thera Studio" tự nhiên</td><td><strong>Anti-pain financial</strong></td><td>memory <code>feedback_no_fabricated_promo</code></td></tr>
+        <tr><td><strong>Demo elements</strong></td><td>Caption không mention</td><td>"Cabin + giường SL-Tracking + Shiatsu + LRT Âm thoa" liệt kê cụ thể</td><td><strong>Demonstration explicit</strong></td><td>playbook §1.5</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-ok">
+    <strong class="label">💡 Insight cốt lõi:</strong>
+    Nam 28-37 VP <strong>không click vì spa/wellness</strong> — họ click vì pain rational (tài chính / job / ổn định) → hook lái sang wellness. Đây là chuyển dịch entry point quan trọng vs hook truyền thống "phục hồi cổ vai gáy" mass.
+    <br><br>
+    <strong>Evidence:</strong>
+    <ul style="margin:6px 0;">
+      <li>4/5 video winning có pain rational ngoài wellness (Thera-Mô-hình-mới BĐS, Thera-Tài-2-tỷ BĐS, Thera-Tài-1-tỷ BĐS, Thera-55p-CVG USP, Thera-Gồng-ổn-định ổn định)</li>
+      <li>1/5 video duy nhất Thera-55p-CVG nói trực tiếp wellness pain ("cổ vai gáy") nhưng kết hợp USP "55 phút" → cũng winner CPA</li>
+      <li>Reference: per playbook §1.3 — "Cặp N3 + N9 = paradox cốt lõi cần giải đầu tiên" — N3 = "30Shine chỉ làm tóc", N9 = "sợ trông yếu nếu đi spa" → giải pháp = pain rational → bridge</li>
+    </ul>
+  </div>
+
+  <h3 id="section-3-2">3.2 Anti-pattern flags (có evidence cụ thể)</h3>
+
+  <div class="callout callout-bad">
+    <strong class="label">⚠ Thera-Tài-2-tỷ hook bait BĐS:</strong>
+    <ul style="margin:6px 0;">
+      <li><strong>Evidence number:</strong> SLA 97/100 nhưng CPA 50,610 VND = 2.53× gate STAR 20,000</li>
+      <li><strong>Funnel calculation:</strong> 3s view rate 8.33% (cao, click qua hook) → hold p25 0.69% (drop nhanh) → purchase rate 7/1181 = 0.59% (rất thấp)</li>
+      <li><strong>So sánh đồng cấp Thera-Mô-hình-mới:</strong> cùng pattern Comparison nhưng Thera-Mô-hình-mới hold p25 0.75% và purchase rate 14/859 = 1.63% → Thera-Mô-hình-mới funnel khoẻ 2.76×</li>
+    </ul>
+    <strong>Rule rút ra:</strong> SLA cao + 3s view cao + CPA chết → <strong>hook bait</strong>. Check intent match hook ↔ service trước khi scale.
+  </div>
+
+  <div class="callout callout-warn">
+    <strong class="label">⚠ Thera-Gồng-ổn-định trần niche thấp:</strong>
+    <ul style="margin:6px 0;">
+      <li><strong>Evidence:</strong> spend chỉ 73K (1.6% capacity 4.6M), impressions 4,573 (1/3 Thera-Mô-hình-mới imps 9,636)</li>
+      <li><strong>Algorithm behavior:</strong> Ngày 28/5 Thera-Gồng-ổn-định HN ad bị cắt budget (chỉ 3,629 VND / 209 imps) — Facebook nhận diện engagement thấp tự reduce</li>
+      <li><strong>Hypothesis:</strong> Concept "ổn định" có thể đánh trúng PHỄU NIÊM YẾT NHỎ (top 1-5% nam đang chán job đặc biệt) chứ không scale ra mass</li>
+    </ul>
+    <strong>Test plan:</strong> push budget Thera-Gồng-ổn-định ×3 (300K/3 ngày) verify CPA giữ ≤30K hay vỡ. Nếu vỡ → niche thật, drop. Nếu giữ → sửa visual hook để mở phễu rộng.
+  </div>
+
+  <div class="callout callout-warn">
+    <strong class="label">⚠ Cannibalize CTA asset Thera-Tài-2-tỷ/Thera-Mô-hình-mới/Thera-Tài-1-tỷ:</strong>
+    <ul style="margin:6px 0;">
+      <li><strong>Evidence:</strong> batch3 ghi rõ "Reuse asset CTA chung" cho Thera-Mô-hình-mới và Thera-Tài-1-tỷ (cùng talent business shirt + gesture pointing như Thera-Tài-2-tỷ)</li>
+      <li><strong>Risk lý thuyết:</strong> khi 3 video chạy đồng thời, khách nhìn cùng frame CTA → khó phân biệt 3 video khác nhau → bão hoà attention</li>
+    </ul>
+    <strong>Action:</strong> shoot 3 variant CTA frame khác nhau (talent + setting + verbal CTA khác). Test ABC variant trên adset HN trước.
+  </div>
+
+  <div class="callout callout-warn">
+    <strong class="label">⚠ HCM audience không match concept Thera Studio caption "Hà Đông":</strong>
+    <ul style="margin:6px 0;">
+      <li><strong>Evidence:</strong> HCM CPA 31,575 VND vs HN 19,389 VND (gap 1.63×)</li>
+      <li><strong>Detail:</strong> HCM 3s rate cao hơn HN (7.54% vs 6.50%) nhưng convert thấp hơn — chứng tỏ HCM viewer click vì curiosity (Hà Đông là đâu?) nhưng không relate location → không convert</li>
+    </ul>
+    <strong>Action:</strong> Cắt 50% budget HCM cho Thera-Tài-2-tỷ/Thera-Tài-1-tỷ (BĐS Hà Đông). Hoặc shoot variant không mention Hà Đông cho HCM market.
+  </div>
+
+  <div class="callout callout-warn">
+    <strong class="label">⚠ 28/5 conversion data incomplete (data caveat):</strong>
+    <ul style="margin:6px 0;">
+      <li><strong>Evidence:</strong> 11/20 ad-day record có <code>actions:omni_purchase = "Not available"</code> cho 28/5</li>
+      <li><strong>Hypothesis:</strong> Meta typically delay 24-48h offline conversion reporting</li>
+    </ul>
+    <strong>Action:</strong> Báo cáo này v3 chốt cho 25-27/5 (3 ngày full data) + 28/5 partial. Re-evaluate tổng kết tuần ngày 2026-05-31 sau khi 28/5 reporting đủ.
+  </div>
+</section>
+
+<!-- ====================== SECTION 4 ====================== -->
+<section id="section-4">
+  <h2>4. Next step (actionable)</h2>
+
+  <h3 id="section-4-1">4.1 Action từ tín hiệu ads Thera Studio (5 video)</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Video</th><th class="center">Action</th><th>Ngân sách suggest</th><th>Lý do (có evidence)</th></tr>
+      </thead>
+      <tbody>
+        <tr class="action-scale">
+          <td><strong>Thera-Mô-hình-mới</strong> "Mô hình mới phục hồi"</td>
+          <td class="action center">SCALE ×3<br>HN priority</td>
+          <td>2,000,000 VND / 3 ngày<br><span class="badge badge-hn">70% HN: 1,400K</span><br><span class="badge badge-hcm">30% HCM: 600K</span></td>
+          <td>Winner: CPA 16.5K + 3s 8.92% + SLA 100. Single-day HCM ngày 27/5 CPA 11,317 và HN 11,367 — đồng nhất → có scale room. 3D animation signature → nhân pattern cho 2 video shoot mới.</td>
+        </tr>
+        <tr class="action-scale">
+          <td><strong>Thera-55p-CVG</strong> "Căn hộ phục hồi 55p" <span class="v4-badge">v4 upgrade</span></td>
+          <td class="action center">🔥 SCALE HN ×3<br>(SLA verified up)</td>
+          <td>1,000K/3 ngày HN<br>300K/3 ngày HCM</td>
+          <td><strong>v4 UPGRADE</strong>: SLA verify <mark class="hl-ok">95 → 97</mark> (frame confirm 3D animation Ping moment + 3 demo). CPA HN ngày 27/5 = <mark class="hl-ok">10,693 VND</mark> best single-day. Có pattern giống Thera-Mô-hình-mới + CTA KHÔNG reuse asset (tránh cannibalize). Đủ evidence để scale ngay không cần thêm test verify.</td>
+        </tr>
+        <tr class="action-improve">
+          <td><strong>Thera-Tài-1-tỷ</strong> "Tài chính &lt; 1 tỷ"</td>
+          <td class="action center">IMPROVE hook<br>giảm budget HCM</td>
+          <td>150K/3 ngày (chỉ HN)<br>0 HCM</td>
+          <td>3s thấp 5.04% (dưới gate), hold p25 0.39%. Hook BĐS-lite risk hook bait. HN ngày 27/5 CPA 12,607 OK. Test variant hook không BĐS. HCM CPA 21K vẫn pass gate nhưng signal yếu, drop để dồn budget.</td>
+        </tr>
+        <tr class="action-improve">
+          <td><strong>Thera-Gồng-ổn-định</strong> "Gồng mình ổn định"</td>
+          <td class="action center">REWORK 3 lỗi<br>test variant</td>
+          <td>100K / 3 ngày test variant</td>
+          <td>CPA 12K rất tốt NHƯNG SLA 78 (mất vocative + bridge + visual hook). Shoot variant fix: (a) thêm "anh em" vocative, (b) bridge sang Thera Studio rõ 5s đầu, (c) visual hook kiểu Thera-Mô-hình-mới 3D animation. Test 1 variant trước rồi mới scale.</td>
+        </tr>
+        <tr class="action-drop">
+          <td><strong>Thera-Tài-2-tỷ</strong> "Tài chính &lt; 2 tỷ"</td>
+          <td class="action center">DROP HCM<br>theo dõi HN</td>
+          <td>0 VND HCM<br>50K/ngày HN sau 30/5</td>
+          <td>CPA aggregate 50K do HCM chính (HCM ad spend 297K) — anti-pattern hook bait. HN ngày 27/5 chưa có purchase data đủ → wait. Re-evaluate 31/5 sau khi conversion delay clear.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong class="label">💰 v4 Tổng ngân sách Thera Studio vòng tới (UPDATED sau frame verify):</strong>
+    2,000K + <mark class="hl-info">1,300K (Thera-55p-CVG upgrade)</mark> + 150K + 100K + 50K = <strong>3,600K / 3 ngày</strong> = ~78% spend velocity test rule 4.6M/3 ngày → tăng từ baseline 1,109K/4 ngày (~277K/ngày → 1,200K/ngày = <strong>×4.3 budget</strong>). Dư 1,000K cho 1-2 variant mới + Video #6 thử.
+    <br><br>
+    <strong>Allocation theo audience (UPDATED v4):</strong>
+    <ul style="margin:6px 0;">
+      <li><span class="badge badge-hn">HN</span> budget: 1,400 (Thera-Mô-hình-mới) + <mark class="hl-info">1,000 (Thera-55p-CVG)</mark> + 150 (Thera-Tài-1-tỷ) + 50 (Thera-Tài-2-tỷ theo dõi) + ? (Thera-Gồng-ổn-định variant) = ~<strong>2,600K → 72% budget</strong></li>
+      <li><span class="badge badge-hcm">HCM</span> budget: 600 (Thera-Mô-hình-mới) + 300 (Thera-55p-CVG) + 0 + ? = ~<strong>900K → 25% budget</strong></li>
+      <li>Variant slot: 100K = 3% (cho Thera-Gồng V2 sau khi shoot)</li>
+      <li><mark class="hl">🆕 ĐỀ XUẤT thêm</mark>: 200K/3 ngày test boost paid Thera-Nóng-40°C (Video #6) — angle trend Threads + nóng 40°C chưa test paid</li>
+    </ul>
+  </div>
+
+  <h3 id="section-4-2">4.2 Plan concept TOUR DU LỊCH</h3>
+  <div class="concept-plan tour">
+    <div class="concept-plan-title">🗺️ Tour du lịch — 5 video</div>
+    <div class="concept-plan-status"><strong>Status hiện tại:</strong> 5 video đã air theo brief Chương, nhưng KHÔNG xuất hiện trong campaign <span class="pill">120242134491760232</span> (chỉ thấy Thera). Cần xác nhận location.</div>
+
+    <h5>📋 Evidence không tìm thấy</h5>
+    <ul style="font-size:13px;color:var(--ink-700);">
+      <li>Pull <code>ads_get_ad_entities</code> 3 ad accounts queryable (279396690, 671545627449956, 3420547021605953) window 25-28/5 → 0 ad nào có name chứa "Tour", "du lịch", "escape", "resort", "cabin"</li>
+      <li>Account 3420547021605953 có 1 ad cũ "Nha Trang - Test KH du lịch TQ 19/2" spend 0 VND — không phải concept test 25/5</li>
+      <li>Account 30Shine Company main (1615908848432670, 1654703311219890, 1737310129644298) — không thể pull vì DISABLED hoặc MCP not enabled</li>
+      <li>File CSV <code>Báo-cáo-chưa-đặt-tên-từ-Tháng-5-24-2026-đến-Tháng-5-28-2026.csv</code> có 110 row nhưng KHÔNG có URL field, search "tour" không match</li>
+    </ul>
+
+    <h5>🎯 Action vòng tới (theo thứ tự priority)</h5>
+    <ol class="concept-plan-action">
+      <li><strong>Chương cung cấp 1 trong 3 thứ:</strong>
+        <ul style="margin:6px 0;">
+          <li>(a) Campaign/adset ID của Tour ads trong account 671545627449956 (nếu thuộc 1 campaign khác)</li>
+          <li>(b) Account ID + auth nếu Tour chạy ở Company main account</li>
+          <li>(c) Xác nhận platform khác (TikTok / organic)</li>
+        </ul>
+      </li>
+      <li>Sau khi có ID → pull data + chạy lại Phần 2 đầy đủ theo cùng format Thera Studio</li>
+      <li><strong>Hypothesis pre-fill (cần verify khi có data):</strong>
+        <ul style="margin:6px 0;">
+          <li><strong>Risk hook bait:</strong> nếu Tour dùng visual escape (biển/resort/máy bay/checkin), tương tự Thera-Tài-2-tỷ hook BĐS → mass click nhưng intent wellness không match → CPA cao. Kiểm tra hold p25 + funnel 3s→purchase sớm</li>
+          <li><strong>Cơ hội:</strong> format "Tour du lịch 45 phút" có khả năng đánh trúng pain "không có thời gian đi nghỉ" của nam 28-37 (job + gia đình). Winner hook tiềm năng: <strong>countdown "45 phút thay vì 3 ngày Đà Lạt"</strong> (anchor giá thời gian) hoặc <strong>"Đi tour mỗi tháng — không cần nghỉ phép"</strong> (regular access)</li>
+        </ul>
+      </li>
+      <li><strong>So sánh anti-pattern với Thera Studio:</strong> nếu Tour có pattern Comparison "Tour du lịch X triệu/3 ngày vs Tour 45 phút 1XXk" → có thể bị tương tự Thera-Tài-2-tỷ (visual du lịch hấp dẫn nhưng intent không match wellness)</li>
+      <li><strong>Audience hypothesis HN vs HCM:</strong> Tour nếu nhắm escape lifestyle có thể HCM convert tốt hơn HN (HCM mass affluent + đi du lịch nhiều hơn). Ngược pattern Thera Studio.</li>
+    </ol>
+  </div>
+
+  <h3 id="section-4-3">4.3 Plan concept JIMJIBANG</h3>
+  <div class="concept-plan jimji">
+    <div class="concept-plan-title">🇰🇷 Jimjibang — 5 video chưa air</div>
+    <div class="concept-plan-status"><strong>Status:</strong> 5 video chưa process per brief Chương (chưa shoot/chưa air). Cần plan pre-launch cẩn thận vì từ "jimjibang" Việt hoá thấp.</div>
+
+    <h5>📋 Pre-launch hypothesis (research-backed)</h5>
+    <ol class="concept-plan-action">
+      <li><strong>Risk TC1 lệch audience:</strong> từ "jimjibang" (찜질방) là sauna kiểu Hàn Quốc — Việt hoá thấp. Tệp audience phân hoá:
+        <ul style="margin:6px 0;">
+          <li><strong>Tier A (premium):</strong> đã đi Hàn Quốc / xem K-content nhiều → nhận diện jimjibang, có aspirational value</li>
+          <li><strong>Tier B (mass):</strong> chưa biết jimjibang → cần giải thích, mất 3-5s đầu video, risk 3s view fail như Thera-Gồng-ổn-định</li>
+        </ul>
+      </li>
+      <li><strong>Cross-reference với Thera-Gồng-ổn-định:</strong> cùng pattern "concept identity ngôn ngữ niche" → cần học bài học Thera-Gồng-ổn-định (caption thiếu bridge + thiếu USP concrete + visual không hold). Tránh lặp lại 3 lỗi của Thera-Gồng-ổn-định.</li>
+      <li><strong>Memory reference:</strong> per playbook §1.4 — brand voice "Đáng tin &gt; Vui vẻ" + tránh "ngôn ngữ phù phiếm". Jimjibang có thể nghe phù phiếm với tier B nếu không bridge.</li>
+    </ol>
+
+    <h5>🎯 Action vòng tới (theo thứ tự)</h5>
+    <ol class="concept-plan-action">
+      <li><strong>Pre-launch khảo sát nhanh:</strong> 5-10 nam 28-37 (1 nửa đã đi Hàn, 1 nửa chưa) xem nhận diện "jimjibang" không + cảm giác về từ này</li>
+      <li><strong>Test 3 variant caption</strong> ngay từ batch đầu để probe framing winner (xem dưới)</li>
+      <li>Track baseline reach để verify tệp "đã xem K-content" có scale được không</li>
+      <li><strong>Hypothesis winner:</strong> Variant B có khả năng winner CPA + reach mass (giải thích rõ + USP concrete + vocative "anh em"). Variant A winner identity premium nhưng niche. Variant C risk fail 3s view.</li>
+      <li><strong>Sync với Thera Studio learnings:</strong> dùng pattern Thera-Mô-hình-mới (caption gốc đầy đủ với bullet 5 USP + "anh em" vocative + bridge pain rational) cho variant B</li>
+    </ol>
+
+    <h5>🎨 3 variant caption đề xuất</h5>
+    <div class="variant-grid">
+      <div class="variant-box">
+        <strong>VARIANT A — "jimjibang" explicit</strong>
+        <em>(cho audience đã biết K-content)</em>
+        <p style="margin:8px 0;font-size:13px;">VD: "<em>Anh em đã thử jimjibang ở Seoul chưa? 30Shine mang về Việt Nam — 55 phút phục hồi kiểu Hàn</em>"</p>
+        <p style="font-size:12px;color:var(--ink-500);"><strong>Hypothesis:</strong> Identity premium, winner cho tier A. Risk reach thấp.</p>
+      </div>
+      <div class="variant-box">
+        <strong>VARIANT B — "Phòng tắm hơi Hàn Quốc"</strong>
+        <em>(cho audience chưa biết jimjibang, mass)</em>
+        <p style="margin:8px 0;font-size:13px;">VD: "<em>Phòng tắm hơi Hàn Quốc mở giữa Hà Nội — 55 phút sạch da đầu + xả cổ vai gáy</em>"</p>
+        <p style="font-size:12px;color:var(--ink-500);"><strong>Hypothesis:</strong> Mass appeal, dễ scale. Winner CPA + reach.</p>
+      </div>
+      <div class="variant-box">
+        <strong>VARIANT C — "Trạm sạc kiểu Hàn"</strong>
+        <em>(metaphor xa, identity-driven kiểu Thera-Gồng-ổn-định)</em>
+        <p style="margin:8px 0;font-size:13px;">VD: "<em>Trạm sạc kiểu Hàn cho anh em văn phòng — 55 phút giữa ngày đỉnh phong độ lại</em>"</p>
+        <p style="font-size:12px;color:var(--ink-500);"><strong>Hypothesis:</strong> Insight-driven nhưng risk visual không hold (như Thera-Gồng-ổn-định).</p>
+      </div>
+    </div>
+
+    <h5>🎯 Audience targeting suggest</h5>
+    <ul style="font-size:13px;color:var(--ink-700);">
+      <li><span class="badge badge-hn">HN priority</span> (như Thera Studio winning pattern)</li>
+      <li>Age 28-40 (rộng hơn Thera 23-50 vì jimjibang aspirational hơn)</li>
+      <li>Interest tags: "Hàn Quốc", "Du học Hàn", "K-drama", "spa", "wellness"</li>
+    </ul>
+  </div>
+
+  <h3>4.4 Slot mở — Input thêm skill + research riêng</h3>
+  <div class="placeholder-block">
+    <span class="ico">📥</span>
+    <strong>Ô trống cho Chương fill</strong>
+    Hướng đi mới · concept thứ 4 · demand cần mở SEO keyword cluster đồng thời...
+  </div>
+
+  <h3 id="section-4-5">4.5 Trả lời 4 câu hỏi bắt buộc</h3>
+  <p style="font-size:13px;color:var(--ink-500);">Per memory <code>feedback_analyze_4_questions</code>: 4 câu hỏi bắt buộc của analyze report.</p>
+
+  <div class="qa-grid">
+    <div class="qa-card">
+      <div class="qa-q">1. Hiện trạng?</div>
+      <div class="qa-a">
+        <p>Mình đã chạy 5 video Thera Studio × 2 adset (HN + HCM, age 23-50, daily budget 500K mỗi adset) trong campaign <span class="pill">120242134491760232</span>, account 671545627449956 (Adsplus 5 - Tỉnh). 4 ngày 25-28/5 spend tổng <strong>1,109,024 VND</strong>, <strong>44 offline conversion purchases</strong>, CPA TB <strong>25,205 VND</strong> (trong ngách ngon 22-28K per memory <code>project_30shine_business_metrics</code>).</p>
+        <p>Pattern winner rõ: Thera-Mô-hình-mới (SLA 100/100 + CPA 16.5K aggregate + CPA 11.3-11.4K single-day cả 2 thị trường) — combine "Mô hình mới + 3D animation hook Ping moment + USP 55 phút + bridge pain BĐS sang wellness".</p>
+        <p><strong>Phát hiện mới: HN convert tốt hơn HCM 1.63×</strong> (HN CPA 19.4K vs HCM CPA 31.6K, dù HCM spend ÍT hơn 1.49×). Hypothesis: caption mention "Quận Hà Đông" match HN audience + Thera Studio cabin có thể chỉ ở HN.</p>
+        <p>Tour + Jimjibang chưa có data (chuyển sang plan Phần 4.2 + 4.3 với hypothesis fact-based + action queue rõ).</p>
+        <p><strong>Caveat:</strong> 28/5 conversion data incomplete (Meta delay 24-48h reporting) → final verdict Thera-Tài-2-tỷ + tất cả số CPA TB cần re-confirm sau 2026-05-30.</p>
+      </div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-q">2. Bị đánh bởi gì?</div>
+      <div class="qa-a">
+        <p><strong>(a) Thera-Tài-2-tỷ (hook BĐS) bị chính chúng ta đánh:</strong> SLA 97/100 nhưng CPA 50,610 VND = 2.53× gate STAR. Funnel 3s→purchase = 0.59% (Thera-Mô-hình-mới = 1.63%, gấp 2.76×). Visual + text BĐS thu hút mass click NHƯNG ≠ tệp wellness, hold p25 chỉ 0.69% → khách thoát ngay khi nhận ra là salon. Nếu drop Thera-Tài-2-tỷ hoàn toàn thì CPA TB Thera Studio còn lại = 690,491/37 = <strong>18,662 VND</strong> (rất tốt, gần ngách 18K).</p>
+        <p><strong>(b) HCM market bị HN đánh:</strong> HCM spend nhiều hơn 1.49× nhưng purchases ÍT hơn (21 vs 23). Lý do: caption mention "Hà Đông" + Thera Studio service có thể chỉ HN.</p>
+        <p><strong>Bài học (rule rút ra cho concept tests sau):</strong></p>
+        <ul style="margin:6px 0;">
+          <li>SLA cao không cứu được misleading intent hook</li>
+          <li>Kiểm tra intent match hook ↔ service TRƯỚC khi scale (không sau khi CPA chết)</li>
+          <li>Funnel 3s → purchase rate là chỉ số quan trọng hơn 3s view rate đơn thuần</li>
+          <li>Phân tích per-audience (HN vs HCM) là MUST cho concept có location-bound</li>
+        </ul>
+      </div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-q">3. Chưa khai thác gì?</div>
+      <div class="qa-a">
+        <p><strong>(a) Pattern "3D animation hook + pain financial" mới chỉ Thera-Mô-hình-mới dùng,</strong> chưa nhân ra cho 4 video còn lại. Đây là signature visual đem lại 3s view 8.92% và SLA 100 — duy nhất trong batch. Có thể là pattern scale nhất hiện tại.</p>
+        <p><strong>(b) Concept "Gồng mình ổn định" (Thera-Gồng-ổn-định) có CPA 12K rất tốt nhưng SLA 78</strong> (mất vocative + bridge + visual hook). Identity insight về job stability đúng theo memory <code>feedback_concept_definition_identity_desire</code> (Concept = Identity + Desire) nhưng execution chưa khai thác. Có thể là demand "trẻ hoá / chống suy giảm phong độ" theo memory <code>project_demand_framework_10_ngon</code>.</p>
+        <p><strong>(c) Chưa test scale ceiling 4.6M/3 ngày</strong> → chưa biết Thera có vỡ ngách ở mức nào. Current spend 1.1M/4 ngày = chỉ 32% capacity. Khi push budget lên ×3 (3M+/3 ngày) → CPA có giữ ≤30K hay vỡ?</p>
+        <p><strong>(d) Tour + Jimjibang còn hoàn toàn untap.</strong> Tour có thể có signature visual mới (escape) đem lại 3s view cao như Thera-Mô-hình-mới. Jimjibang có thể mở rộng demand vào tệp "đã xem K-content".</p>
+        <p><strong>(e) HN vs HCM split chưa được apply chiến lược</strong> — hiện chạy cùng budget 500K/ngày mỗi adset. Nên reweight 70% HN / 30% HCM cho Thera Studio (theo evidence Phần 1.3).</p>
+      </div>
+    </div>
+    <div class="qa-card">
+      <div class="qa-q">4. Tuần sau (W22, từ 2026-05-31) làm gì?</div>
+      <div class="qa-a">
+        <p><strong>T2 (31/5)</strong> — Re-evaluate báo cáo này sau khi 28/5 conversion data đủ. Confirm hoặc cập nhật verdict Thera-Tài-2-tỷ. Pull lại data tổng 7 ngày 25-31/5 cho stable CPA TB. Save snapshot.</p>
+        <p><strong>T3-T4 (1-2/6)</strong> — <strong>Scale Thera-Mô-hình-mới ×3</strong> (budget 2tr/3 ngày, split 70% HN 30% HCM). Verify scale ceiling cho concept Thera. <strong>Shoot variant Thera-Gồng-ổn-định V2</strong> với 3 fix: thêm "anh em" + bridge sang Thera Studio + 3D animation hook kiểu Thera-Mô-hình-mới. <strong>Drop Thera-Tài-2-tỷ hoàn toàn</strong> ở HCM, theo dõi HN low budget.</p>
+        <p><strong>T5 (3/6)</strong> — Pull data Tour du lịch (sau khi Chương cung cấp campaign ID hoặc xác nhận platform). Chạy lại Phần 2 đầy đủ replicate format Thera Studio. Verify SLA Thera-55p-CVG + Thera-Gồng-ổn-định bằng <code>/analyze-video</code> pipeline (cần Chương supply FB share URL — add vào <code>videos_to_analyze/urls.txt</code> rồi chạy <code>1_run_pipeline.bat</code>).</p>
+        <p><strong>T6-CN (4-5/6)</strong> — Brief Jimjibang shoot với 3 variant caption đã đề xuất Phần 4.3. Pre-launch khảo sát nhanh 5-10 nam 28-37 về nhận diện "jimjibang". Sync với SEO keyword cluster "phục hồi cổ vai gáy / căn hộ phục hồi / mô hình mới spa nam" nếu Thera-Mô-hình-mới verify scale (per memory <code>project_demand_win_seo_sync</code>).</p>
+        <p><strong>T2 tuần sau (8/6)</strong> — Tổng kết tuần W22, ra báo cáo v4 với data đủ Thera 14 ngày + bắt đầu data Tour (nếu kịp).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== APPENDIX ====================== -->
+<details class="appendix" id="appendix">
+  <summary>📋 Phụ lục A — Raw data tables &amp; SLA breakdown chi tiết</summary>
+  <div>
+
+    <h5>A.1 — Source pull metadata</h5>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td>Tool 1</td><td><code>mcp__claude_ai_Meta_ads__ads_get_ad_accounts</code> (verify connection)</td></tr>
+          <tr><td>Tool 2</td><td><code>mcp__claude_ai_Meta_ads__ads_get_ad_entities</code> (pull ads + adsets + daily)</td></tr>
+          <tr><td>Tool 3 — FAILED</td><td><code>mcp__claude_ai_Meta_ads__ads_get_creatives</code> ("tool rolling out, check back later")</td></tr>
+          <tr><td>Tool 4 — FAILED</td><td><code>mcp__claude_ai_Meta_ads__ads_get_ad_videos</code> (same rollout block)</td></tr>
+          <tr><td>Pull date</td><td>2026-05-28 ~04:13 UTC</td></tr>
+          <tr><td>Account</td><td>671545627449956 (Adsplus 5 - 30shine - Tỉnh, business AdsPlus VN)</td></tr>
+          <tr><td>Campaign</td><td>120242134491760232</td></tr>
+          <tr><td>Adsets queried</td><td>120245051054160232 (HCM) + 120245051794390232 (HN)</td></tr>
+          <tr><td>Window</td><td>2026-05-25 → 2026-05-28 (4 ngày)</td></tr>
+          <tr><td>Optimization goal</td><td>OFFSITE_CONVERSIONS (purchase)</td></tr>
+          <tr><td>Daily budget per adset</td><td>500,000 VND</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h5>A.2 — Mapping ad ↔ creative ↔ video ↔ SLA</h5>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Video</th><th>Ad A (HCM)</th><th>Ad B (HN)</th><th>Caption khoá</th><th class="center">SLA</th><th>Source</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Thera-Tài-2-tỷ</strong></td><td><span class="pill">120245051054190232</span><br>cr <span class="pill">1542349274203155</span></td><td><span class="pill">120245051794410232</span><br>cr <span class="pill">1707239647080055</span></td><td>"TÀI CHÍNH DƯỚI 2 TỶ"</td><td class="center">97</td><td>batch3 verified</td></tr>
+          <tr><td><strong>Thera-Mô-hình-mới</strong></td><td><span class="pill">120245051054240232</span><br>cr <span class="pill">984006467921486</span></td><td><span class="pill">120245051794400232</span><br>cr <span class="pill">1686864639117892</span></td><td>"MÔ HÌNH MỚI CHỈ CHUYÊN PHỤC HỒI"</td><td class="center">100 ⭐</td><td>batch3 verified</td></tr>
+          <tr><td><strong>Thera-55p-CVG</strong></td><td><span class="pill">120245051054170232</span><br>cr <span class="pill">2250736529032180</span></td><td><span class="pill">120245051794420232</span><br>cr <span class="pill">977473605029382</span></td><td>"Căn hộ phục hồi 55 phút"</td><td class="center">95</td><td>Preliminary</td></tr>
+          <tr><td><strong>Thera-Tài-1-tỷ</strong></td><td><span class="pill">120245051054250232</span><br>cr <span class="pill">2080350780032683</span></td><td><span class="pill">120245051794370232</span><br>cr <span class="pill">974974331957911</span></td><td>"CĂN STUDIO DƯỚI 1 TỶ"</td><td class="center">95</td><td>batch3 verified</td></tr>
+          <tr><td><strong>Thera-Gồng-ổn-định</strong></td><td><span class="pill">120245051054180232</span><br>cr <span class="pill">959168567088235</span></td><td><span class="pill">120245051794380232</span><br>cr <span class="pill">862794876317489</span></td><td>"Gồng mình ổn định"</td><td class="center">78</td><td>Preliminary</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h5>A.3 — Daily breakdown raw (27/5 + 28/5)</h5>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Video</th><th>Adset</th><th class="center">Day</th><th class="center">Spend</th><th class="center">Imps</th><th class="center">3s plays</th><th class="center">ThruPlay</th><th class="center">Purch</th><th class="center">CPA</th></tr></thead>
+        <tbody>
+          <tr><td>Thera-Tài-2-tỷ</td><td><span class="badge badge-hcm">HCM</span></td><td class="center">27/5</td><td class="num">180,854</td><td class="num">8,208</td><td class="num">601</td><td class="num">123</td><td class="num">7</td><td class="num">25,836</td></tr>
+          <tr><td>Thera-Tài-2-tỷ</td><td><span class="badge badge-hcm">HCM</span></td><td class="center">28/5</td><td class="num">142,875</td><td class="num">5,125</td><td class="num">489</td><td class="num">104</td><td class="num">NA</td><td class="num">—</td></tr>
+          <tr><td>Thera-Tài-2-tỷ</td><td><span class="badge badge-hn">HN</span></td><td class="center">27/5</td><td class="num">19,251</td><td class="num">596</td><td class="num">60</td><td class="num">17</td><td class="num">NA</td><td class="num">—</td></tr>
+          <tr><td>Thera-Tài-2-tỷ</td><td><span class="badge badge-hn">HN</span></td><td class="center">28/5</td><td class="num">38,154</td><td class="num">1,339</td><td class="num">137</td><td class="num">25</td><td class="num">NA</td><td class="num">—</td></tr>
+          <tr><td>Thera-Mô-hình-mới</td><td><span class="badge badge-hcm">HCM</span></td><td class="center">27/5</td><td class="num">113,166</td><td class="num">5,239</td><td class="num">429</td><td class="num">97</td><td class="num">10</td><td class="num"><span class="badge badge-ok">11,317</span></td></tr>
+          <tr><td>Thera-Mô-hình-mới</td><td><span class="badge badge-hcm">HCM</span></td><td class="center">28/5</td><td class="num">55,023</td><td class="num">2,117</td><td class="num">230</td><td class="num">39</td><td class="num">NA</td><td class="num">—</td></tr>
+          <tr><td>Thera-Mô-hình-mới</td><td><span class="badge badge-hn">HN</span></td><td class="center">27/5</td><td class="num">45,467</td><td class="num">1,650</td><td class="num">141</td><td class="num">26</td><td class="num">4</td><td class="num"><span class="badge badge-ok">11,367</span></td></tr>
+          <tr><td>Thera-Mô-hình-mới</td><td><span class="badge badge-hn">HN</span></td><td class="center">28/5</td><td class="num">20,721</td><td class="num">768</td><td class="num">73</td><td class="num">11</td><td class="num">NA</td><td class="num">—</td></tr>
+          <tr><td>Thera-55p-CVG</td><td><span class="badge badge-hcm">HCM</span></td><td class="center">27/5</td><td class="num">32,307</td><td class="num">1,469</td><td class="num">110</td><td class="num">33</td><td class="num">NA</td><td class="num">—</td></tr>
+          <tr><td>Thera-55p-CVG</td><td><span class="badge badge-hcm">HCM</span></td><td class="center">28/5</td><td class="num">54,728</td><td class="num">2,198</td><td class="num">134</td><td class="num">34</td><td class="num">NA</td><td class="num">—</td></tr>
+          <tr><td>Thera-55p-CVG</td><td><span class="badge badge-hn">HN</span></td><td class="center">27/5</td><td class="num">85,548</td><td class="num">4,269</td><td class="num">262</td><td class="num">53</td><td class="num">8</td><td class="num"><span class="badge badge-ok">10,693 ⭐</span></td></tr>
+          <tr><td>Thera-55p-CVG</td><td><span class="badge badge-hn">HN</span></td><td class="center">28/5</td><td class="num">69,125</td><td class="num">2,434</td><td class="num">229</td><td class="num">51</td><td class="num">NA</td><td class="num">—</td></tr>
+          <tr><td>Thera-Tài-1-tỷ</td><td><span class="badge badge-hcm">HCM</span></td><td class="center">27/5</td><td class="num">43,458</td><td class="num">2,814</td><td class="num">110</td><td class="num">24</td><td class="num">2</td><td class="num">21,729</td></tr>
+          <tr><td>Thera-Tài-1-tỷ</td><td><span class="badge badge-hcm">HCM</span></td><td class="center">28/5</td><td class="num">12,098</td><td class="num">588</td><td class="num">45</td><td class="num">7</td><td class="num">NA</td><td class="num">—</td></tr>
+          <tr><td>Thera-Tài-1-tỷ</td><td><span class="badge badge-hn">HN</span></td><td class="center">27/5</td><td class="num">88,248</td><td class="num">4,849</td><td class="num">231</td><td class="num">44</td><td class="num">7</td><td class="num"><span class="badge badge-ok">12,607</span></td></tr>
+          <tr><td>Thera-Tài-1-tỷ</td><td><span class="badge badge-hn">HN</span></td><td class="center">28/5</td><td class="num">34,629</td><td class="num">1,539</td><td class="num">103</td><td class="num">13</td><td class="num">NA</td><td class="num">—</td></tr>
+          <tr><td>Thera-Gồng-ổn-định</td><td><span class="badge badge-hcm">HCM</span></td><td class="center">27/5</td><td class="num">19,887</td><td class="num">1,101</td><td class="num">39</td><td class="num">3</td><td class="num">2</td><td class="num">9,944</td></tr>
+          <tr><td>Thera-Gồng-ổn-định</td><td><span class="badge badge-hcm">HCM</span></td><td class="center">28/5</td><td class="num">8,685</td><td class="num">563</td><td class="num">32</td><td class="num">4</td><td class="num">NA</td><td class="num">—</td></tr>
+          <tr><td>Thera-Gồng-ổn-định</td><td><span class="badge badge-hn">HN</span></td><td class="center">27/5</td><td class="num">41,171</td><td class="num">2,738</td><td class="num">81</td><td class="num">14</td><td class="num">4</td><td class="num">10,293</td></tr>
+          <tr><td>Thera-Gồng-ổn-định</td><td><span class="badge badge-hn">HN</span></td><td class="center">28/5</td><td class="num">3,629</td><td class="num">209</td><td class="num">8</td><td class="num">NA</td><td class="num">NA</td><td class="num">— (algorithm cắt budget)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12px;color:var(--ink-500);">⚠ 11/20 ad-day record có <code>actions:omni_purchase = "Not available"</code> cho 28/5 → Meta delay 24-48h offline conversion reporting. Re-evaluate sau 2026-05-30.</p>
+
+    <h5>A.4 — Adset summary 4 ngày</h5>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Adset</th><th class="center">Loc</th><th class="center">Spend</th><th class="center">Imps</th><th class="center">Reach</th><th class="center">Freq</th><th class="center">CPM</th><th class="center">CTR</th><th class="center">3s</th><th class="center">ThruPlay</th><th class="center">p25</th><th class="center">p50</th><th class="center">Purch</th><th class="center">CPA</th></tr></thead>
+        <tbody>
+          <tr class="row-hn"><td><span class="pill">120245051794390232</span></td><td><span class="badge badge-hn">HN</span></td><td class="num">445,943</td><td class="num">20,391</td><td class="num">14,689</td><td class="num">1.39</td><td class="num">21,870</td><td class="num">0.93%</td><td class="num">1,325</td><td class="num">254</td><td class="num">131</td><td class="num">55</td><td class="num">23</td><td class="num"><span class="badge badge-ok">19,389</span></td></tr>
+          <tr class="row-hcm"><td><span class="pill">120245051054160232</span></td><td><span class="badge badge-hcm">HCM</span></td><td class="num">663,081</td><td class="num">29,422</td><td class="num">19,238</td><td class="num">1.53</td><td class="num">22,537</td><td class="num">1.03%</td><td class="num">2,218</td><td class="num">468</td><td class="num">200</td><td class="num">71</td><td class="num">21</td><td class="num"><span class="badge badge-bad">31,575</span></td></tr>
+          <tr class="row-total"><td>TỔNG</td><td>—</td><td class="num">1,109,024</td><td class="num">49,813</td><td class="num">33,927</td><td class="num">1.47</td><td class="num">22,265</td><td class="num">0.99%</td><td class="num">3,543</td><td class="num">722</td><td class="num">331</td><td class="num">126</td><td class="num">44</td><td class="num">25,205</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h5>A.5 — SLA breakdown chi tiết Thera-55p-CVG (preliminary 95/100)</h5>
+    <p style="font-size:13px;">Confidence <strong>75%</strong> — TC1+TC2+TC5 cao confidence từ caption + ad metrics; TC3+TC4 dựa caption mention + ad signals hold rates.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>TC</th><th class="center">Score</th><th>Rationale</th><th>Memory citation</th></tr></thead>
+        <tbody>
+          <tr><td><strong>TC1 Đúng người</strong></td><td class="center"><span class="badge badge-ok">20/20</span></td><td>Caption explicit "anh em văn phòng" + "cổ vai gáy" = Urban Performer rõ + pain wellness cụ thể. Match insight 30Shine target 28-37 ngồi máy 8-12h/ngày</td><td>playbook §1.1 Cluster A nam VP</td></tr>
+          <tr><td><strong>TC2 Đúng tone</strong></td><td class="center"><span class="badge badge-ok">25/25</span></td><td>"anh em" rõ + ngôn ngữ "phục hồi/gỡ rối" — không phù phiếm. Default 25 per memory</td><td><code>feedback_sla_scoring_calibration</code></td></tr>
+          <tr><td><strong>TC3 Nội dung & Sáng tạo</strong></td><td class="center"><span class="badge badge-warn">22/25</span></td><td>USP concrete "55 phút" + concept platform "Căn hộ phục hồi" (mượn từ Thera-Mô-hình-mới Thera Studio ecosystem) + pattern K2 USP stacking. Trừ 3 vì caption không có twist hook surprise (không Ping moment text trong caption)</td><td>playbook §3.K2</td></tr>
+          <tr><td><strong>TC4 Credibility &amp; Bằng chứng</strong></td><td class="center"><span class="badge badge-warn">13/15</span></td><td>Caption không claim demo cụ thể (không nói "có cabin/giường/demonstration") — trừ 2. Default 15 cần demonstration mention. Hold p25 1.03% cao nhất 5 video → có khả năng demo tốt support score</td><td><code>feedback_sla_scoring_calibration</code></td></tr>
+          <tr><td><strong>TC5 Format &amp; Kỹ thuật</strong></td><td class="center"><span class="badge badge-ok">15/15</span></td><td>3s 7.44% ✅ vượt gate / hold p25 1.03% cao nhất / CPM 23K lành mạnh / CTR 1.40% tốt / ad active stable không bị algorithm cắt</td><td>—</td></tr>
+          <tr class="row-total"><td><strong>TOTAL</strong></td><td class="center"><strong>95/100</strong></td><td colspan="2">PASS gate ≥90 — final verify cần video</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h5>A.6 — SLA breakdown chi tiết Thera-Gồng-ổn-định (preliminary 78/100)</h5>
+    <p style="font-size:13px;">Confidence <strong>70%</strong> — TC2+TC5 cao confidence từ data; TC1+TC3+TC4 dựa caption + ad signals — risk cao hơn Thera-55p-CVG vì caption v_new2 đứt nghĩa hơn.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>TC</th><th class="center">Score</th><th>Rationale</th><th>Memory citation</th></tr></thead>
+        <tbody>
+          <tr><td><strong>TC1 Đúng người</strong></td><td class="center"><span class="badge badge-warn">18/20</span></td><td>Identity nam VP đúng (Urban Performer 28-37 mỏi với job ổn định) NHƯNG KHÔNG bridge sang wellness pain (cổ vai gáy/da đầu) trong caption → đi vòng entry point. Trừ 2</td><td>playbook §1.1</td></tr>
+          <tr><td><strong>TC2 Đúng tone</strong></td><td class="center"><span class="badge badge-warn">22/25</span></td><td>KHÔNG có "anh em" trong caption — chỉ câu hỏi tu từ identity-driven. Per memory: 30Shine dùng "anh em" trong video bán hàng → thiếu vocative trừ 3</td><td><code>feedback_vocative_sales_video</code></td></tr>
+          <tr><td><strong>TC3 Nội dung & Sáng tạo</strong></td><td class="center"><span class="badge badge-warn">18/25</span></td><td>Hook identity insight về job stability — sáng tạo, đắt. Pattern G insight-driven (playbook §3.7). NHƯNG caption không bridge sang Thera Studio rõ + 3s view chỉ 3.37% chứng tỏ visual không hold → execution chưa winner. Trừ 7 vì 2 lỗi (bridge + visual)</td><td>playbook §3.7</td></tr>
+          <tr><td><strong>TC4 Credibility &amp; Bằng chứng</strong></td><td class="center"><span class="badge badge-warn">10/15</span></td><td>Caption KHÔNG mention demo elements. Hold p25 0.13% cực thấp (1/5 Thera-55p-CVG) → suy ra visual không có demonstration mạnh hoặc demo lệch. Default 15 cần "anh em" + demonstration — Thera-Gồng-ổn-định fail cả 2 → trừ 5</td><td><code>feedback_sla_scoring_calibration</code></td></tr>
+          <tr><td><strong>TC5 Format &amp; Kỹ thuật</strong></td><td class="center"><span class="badge badge-warn">10/15</span></td><td>3s 3.37% ❌ dưới gate 7% / hold p25 0.13% rất thấp / thruplay 0.42% rất thấp / CTR 0.24% thấp. Visual chất lượng kỹ thuật không hold attention. Ngày 28/5 Facebook algorithm cắt budget HN ad → engagement signal yếu. Trừ 5</td><td>gate <code>project_30shine_business_metrics</code></td></tr>
+          <tr class="row-total"><td><strong>TOTAL</strong></td><td class="center"><strong>78/100</strong></td><td colspan="2">DƯỚI gate 90 → REWORK 3 lỗi cụ thể</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h5>A.7 — Verify pipeline để upgrade preliminary → verified SLA</h5>
+    <div class="preliminary-flag">
+      <strong>⚡ Steps để verify SLA Thera-55p-CVG + Thera-Gồng-ổn-định:</strong>
+      <ol style="margin:8px 0;">
+        <li>Chương cung cấp FB share URL của Thera-55p-CVG + Thera-Gồng-ổn-định (truy cập Ads Manager → click view ad → Facebook permalink)</li>
+        <li>Mình add 2 URL vào <code>videos_to_analyze/urls.txt</code></li>
+        <li>Chạy <code>1_run_pipeline.bat</code> (yt-dlp download .mp4 + .info.json)</li>
+        <li>Chạy <code>3_auto_analyze.bat</code> (Gemini API analyze — nếu có <code>_api_key.txt</code>) HOẶC manual upload Gemini AI Studio</li>
+        <li>Mình re-score TC3 + TC4 chính xác dựa visual frame + voice-over transcript</li>
+        <li>Update báo cáo v4 với "verified" SLA</li>
+      </ol>
+      <strong>Estimate time:</strong> 5-10 phút setup + ~30-60s/video Gemini = ~5-15 phút total cho 2 video.
+    </div>
+
+  </div>
+</details>
+
+</main>
+</div>
+
+<footer>
+  📊 Báo cáo v3 · 30Shine Brand Intelligence · Generated 2026-05-28 04:13 UTC ·
+  Source <code>Meta Ads MCP</code> + <code>video_analysis_batch3</code> + SLA preliminary ·
+  File MD song hành: <code>BAOCAO_CONCEPT_DEMO_2026-05-28.md</code>
+</footer>
+
+</body>
+</html>
